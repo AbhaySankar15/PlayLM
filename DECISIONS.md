@@ -87,3 +87,11 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 - **Adaptation methods:** (1) sample weights `0.5^(age/half_life) × same_hc × same_regime`; (2) a 1-parameter in-season log-odds offset, fitted on this season's earlier games with a shrinkage prior.
 - **Protocol:** walk-forward (re-train before every game). Settings are chosen on selection seasons 2010, 2011, 2018 and 2021 (new-OC first years) plus 2022-23. They are then scored once on 2024-25 and on the live 2026 season.
 - **Caveat:** the GBM hyperparameters came from the M3 search, which trained on 1999-2021, so the selection seasons are not perfectly clean. The weights and offset are chosen on them only.
+
+## D16 · Transformer position encoding · 2026-12-15 · accepted (validation evidence)
+- **Problem:** the first transformer search (learned position embeddings, N(0,1) init) reached only 0.550 validation log loss. That was *worse* than a no-sequence MLP (0.529), so something was wrong.
+- **Diagnosis (validation only):**
+  - With a small init (0.02), it reached 0.542. The model was overfitting: train 0.48 vs val 0.54.
+  - Without position embeddings, it reached 0.533.
+  - With ~400 training games, learned positions let the model memorize position-specific patterns.
+- **Decision:** no learned positions by default (`positions="none"`). A causal mask already tells each play which plays came before. The transformer got a fresh 30-config search for an equal budget. The first search is kept as `experiments/results/m4/*_v1_learned_positions.json`.
