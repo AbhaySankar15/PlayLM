@@ -119,6 +119,8 @@ def variants() -> dict:
     # both architectures on raw inputs (5 seeds), then other inputs for the best one
     plan = [(f"{a}_raw_A", best[a]["hp"], "raw_A") for a in ("gru", "transformer")]
     plan += [(f"{arch}_{v}", best[arch]["hp"], v) for v in ("full_A", "token_A", "raw_B")]
+    # reference: same settings as the best model but no sequence mixing at all
+    plan += [("mlp_raw_A", best[arch]["hp"] | {"arch": "mlp"}, "raw_A")]
     for name, hp, v in plan:
         spec = VARIANTS[v]
         df = _data(spec["mask"])

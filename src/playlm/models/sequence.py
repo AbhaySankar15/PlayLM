@@ -57,9 +57,11 @@ class _Net(nn.Module):
         heads: int,
         dropout: float,
         use_token: bool,
+        positions: str = "none",
     ) -> None:
         super().__init__()
         self.arch = arch
+        self.positions = positions
         tok_dim = 8 if use_token else 0
         self.tok = nn.Embedding(len(TOKENS), tok_dim) if use_token else None
         self.inp = nn.Sequential(nn.Linear(n_in + tok_dim, d_model), nn.GELU())
@@ -67,8 +69,15 @@ class _Net(nn.Module):
             self.core = nn.GRU(
                 d_model, d_model, layers, batch_first=True, dropout=dropout if layers > 1 else 0
             )
+        elif arch == "mlp":  # no sequence mixing: each play sees only its own inputs
+            self.core = nn.Identity()
         elif arch == "transformer":
-            self.pos = nn.Embedding(MAX_LEN, d_model)
+            # Default "none": the causal mask already tells each play which plays came before.
+            # Learned positions overfit on validation (train 0.48 vs val 0.54 log loss); see
+            # DECISIONS D16. Small init as in GPT-2 if they are used.
+            if positions == "learned":
+                self.pos = nn.Embedding(MAX_LEN, d_model)
+                nn.init.normal_(self.pos.weight, std=0.02)
             layer = nn.TransformerEncoderLayer(
                 d_model, heads, 2 * d_model, dropout, batch_first=True, norm_first=True
             )
@@ -89,9 +98,12 @@ class _Net(nn.Module):
         h = self.inp(x)
         if self.arch == "gru":
             h, _ = self.core(h)
+        elif self.arch == "mlp":
+            h = self.core(h)
         else:
             t = h.shape[1]
-            h = h + self.pos(torch.arange(t, device=h.device))
+            if self.positions == "learned":
+                h = h + self.pos(torch.arange(t, device=h.device))
             causal = torch.triu(torch.ones(t, t, dtype=torch.bool, device=h.device), 1)
             h = self.core(h, mask=causal)
         return self.head(h).squeeze(-1)
@@ -111,12 +123,13 @@ class SequenceModel:
         epochs: int = 20,
         batch_games: int = 16,
         use_token: bool = False,
+        positions: str = "none",
         seed: int = 0,
     ) -> None:
         self.features = list(features)
         self.hp = dict(
             arch=arch, d_model=d_model, layers=layers, heads=heads, dropout=dropout,
-            use_token=use_token,
+            use_token=use_token, positions=positions,
         )  # fmt: skip
         self.lr, self.weight_decay = lr, weight_decay
         self.epochs, self.batch_games, self.seed = epochs, batch_games, seed
