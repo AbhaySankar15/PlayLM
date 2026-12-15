@@ -38,3 +38,11 @@ def test_distance_bucket_edges():
 def test_md_table_renders():
     out = md_table(pd.DataFrame({"a": [1.0, None]}), index=False)
     assert out.splitlines()[0] == "| a |" and out.splitlines()[2] == "| 1.000 |"
+
+
+def test_pass_rate_by_alignment():
+    e = _events()
+    e["season"] = 2020
+    out = profile.pass_rate_by_alignment(e, first_season=2020)
+    assert out.loc[2020, "pass_rate_shotgun"] == 1.0  # both shotgun targets are passes
+    assert out.loc[2020, "pass_rate_under_center"] == 0.0

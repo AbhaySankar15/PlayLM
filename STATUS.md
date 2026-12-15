@@ -1,6 +1,6 @@
 # STATUS.md — Current State
 
-_Last updated: 2026-12-15 (overnight autonomous session)_
+_Last updated: 2026-12-15 (overnight autonomous session). Reproduce everything: `make all`._
 
 ## Mode
 The owner authorized an overnight autonomous run through **M3**, then lower-risk extras:
@@ -16,6 +16,14 @@ Sprints 1–3 (M1 data, M2 baselines, M3 boosting + features + ablations) **comp
   - Leakage-relevant columns are grouped explicitly (presnap / alignment / outcome / banned).
 - Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
 - Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
+
+## Rolling-origin robustness (`reports/rolling_origin.md`; for each season 2010–2025, train on all earlier seasons)
+- **Wins by season (of 16):**
+  - Boosting beats spline logistic regression in **16/16**.
+  - Football features beat plain boosting in 10/16. It's a small, inconsistent gain, matching M3.
+  - Tier B beats Tier A in 13/16.
+- **Formation cues are brittle.** Tier B collapses in **2018**: its gain over the base rate is 0.032, vs 0.129 for Tier A. That year the pass rate from shotgun fell to 0.571 (from 0.825 in 2017), and 61% of runs came from shotgun. 2012 (read-option arrives) is weaker too.
+  - Situation-only models are more robust to scheme change. Data: "Formation as a cue" table in `reports/data_profile.md`.
 
 ## Error analysis (best model `m3_gbm_B_full_mask1999`, see `reports/error_analysis.md`)
 - **Where the model adds value** beyond always picking each down-and-distance's majority call:
