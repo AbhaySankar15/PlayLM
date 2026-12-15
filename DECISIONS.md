@@ -32,7 +32,7 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
   - Season-level pass rate moves within 0.51–0.67 and does not trend.
   - Shotgun/no-huddle aren't recorded before about 2009.
 - **Decision:** treat the training window as an experiment parameter. Default: train on all seasons from 1999 with era/regime features. Tier B uses only 2009+ data, or masks alignment before 2009. Compare window choices in M2/M3 instead of guessing.
-- **Update (M3 evidence):** train on **all seasons from 1999**. Shorter windows (2009+/2012+/2016+) are significantly worse on test. Tier B masks alignment before 2009 (D11).
+- **Update (M3 evidence):** train on **all seasons from 1999**. This was chosen on validation: log loss 0.517 for 1999+, vs 0.520, 0.526 and 0.544 for 2009+, 2012+ and 2016+ (boosting, A_full). The test and rolling-origin results agree but were not used to choose. Tier B masks alignment before 2009 (D11).
 
 ## D5 · Split scheme & test-set policy · 2026-12-15 · provisional (owner review)
 - **Split:** train 1999–2021, validation 2022–2023, test 2024–2025, all by whole seasons (`playlm.splits.DEFAULT_SPLIT`). 2026 (partial) is a future "live" holdout.
@@ -67,3 +67,9 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 
 ## D12 · Results hygiene · 2026-12-15 · accepted
 - Hypotheses are pre-registered in STATUS.md before each milestone's test evaluation. Post-hoc additions are labeled as such. Model comparisons report game-clustered bootstrap CIs.
+
+## D13 · Independent review fixes · 2026-12-15 · accepted
+- An independent leakage audit (separate agent, read-only, 2026-12-15) found **no material leakage**. Its strongest check rebuilt features from truncated data for 60 random plays and found 0 mismatches.
+- **Fixed:** the timeout counts were post-play on rows where a timeout/challenge was charged on the snap row (92 SEA rows, ~3 per season). The charged timeout is now added back in `plays.py`. All results were regenerated after the fix.
+- **Documented, not fixed:** 14 regulation plays are out of order in the source (`play_id` order ≠ clock order), so their "previous play" features come from a later play. None are in test, and `order_sequence` is worse.
+- **Process:** D4 now cites validation, not test. The rolling-origin caveat was widened.

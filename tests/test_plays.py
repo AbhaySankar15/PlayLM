@@ -32,3 +32,37 @@ def test_banned_columns_not_exported(raw_small):
 def test_coach_is_seahawks_coach(raw_small):
     ev = build_events_from_frame(raw_small)
     assert set(ev["coach"].to_list()) == {"Pete Carroll"}
+
+
+def test_timeout_charged_on_snap_row_is_restored_to_presnap_value():
+    from conftest import make_raw
+
+    raw = make_raw(
+        [
+            {
+                "play_type": "pass",
+                "pass": 1.0,
+                "timeout": 1.0,
+                "timeout_team": "ATL",
+                "posteam_timeouts_remaining": 3.0,
+                "defteam_timeouts_remaining": 1.0,
+            },
+            {
+                "play_type": "run",
+                "rush": 1.0,
+                "timeout": 1.0,
+                "timeout_team": "SEA",
+                "posteam_timeouts_remaining": 2.0,
+                "defteam_timeouts_remaining": 1.0,
+            },
+            {
+                "play_type": "run",
+                "rush": 1.0,
+                "posteam_timeouts_remaining": 2.0,
+                "defteam_timeouts_remaining": 1.0,
+            },
+        ]
+    )
+    ev = build_events_from_frame(raw)
+    assert ev["defteam_timeouts_remaining"].to_list() == [2.0, 1.0, 1.0]
+    assert ev["posteam_timeouts_remaining"].to_list() == [3.0, 3.0, 2.0]

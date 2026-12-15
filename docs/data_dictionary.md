@@ -51,10 +51,11 @@ qb_spike), ordered by `(game_id, play_id)`. `event_index` is the 0-based positio
 2. `run_gap` is null for runs up the middle by design, so it has ~60–80% coverage. `run_location` coverage is ~95%.
 3. `order_sequence` is null for 1999–2000, so events are ordered by `play_id`. There are 45 clock increases within quarters across 31k events:
    - 31 are overtime resets (expected);
-   - 14 are clock-recording errors in the source. We ignore them.
+   - 14 are clock-recording errors or out-of-order rows in the source (e.g. `2001_09_OAK_SEA` play 587). For those plays, "previous play" features come from a later play. None are in the test seasons; we accept this as source noise.
 4. Weather (`temp`, `wind`) is often missing (21–94% coverage). It's null for domes, and inconsistent in 2022 and 2026.
 5. 2026 is a partial season, and the data will change as nflverse updates. Reproducibility requires the provenance JSON (sha256).
 6. Postseason plays are included and flagged by `season_type == "POST"`.
+7. **Timeouts on snap rows:** when a timeout or challenge is charged on the same row as a snap, nflverse shows the timeout counts *after* the charge. `plays.py` adds the charged timeout back to restore the pre-snap value (92 SEA rows 1999–2025).
 
 ## Regimes (data-derived from `home_coach`/`away_coach` and the top passer)
 | Head coach | Seasons | Primary QB by season (data) |
