@@ -81,10 +81,27 @@ def load_feature_table() -> pd.DataFrame:
     return _FEATURE_CACHE[key]
 
 
-def fit_predict(cfg: ExperimentConfig, train: pd.DataFrame, evals: pd.DataFrame) -> np.ndarray:
+def fit_predict(
+    cfg: ExperimentConfig,
+    train: pd.DataFrame,
+    evals: pd.DataFrame,
+    sample_weight: np.ndarray | None = None,
+) -> np.ndarray:
     model = make_model(cfg.model, cfg.feature_list(), cfg.params, cfg.seed)
-    model.fit(train, train["y"].to_numpy())
+    if sample_weight is None:
+        model.fit(train, train["y"].to_numpy())
+    else:  # only models that accept weights (boosting) are used with them
+        model.fit(train, train["y"].to_numpy(), sample_weight=sample_weight)
     return model.predict_proba(evals)
+
+
+def prepare_data(cfg: ExperimentConfig, df: pd.DataFrame) -> pd.DataFrame:
+    """Apply the config's training-window start and alignment masking."""
+    df = df[df["season"] >= cfg.train_first_season]
+    if cfg.mask_alignment_before is not None:
+        df = df.copy()
+        df.loc[df["season"] < cfg.mask_alignment_before, ALIGNMENT_FEATURES] = np.nan
+    return df
 
 
 def run_experiment(
@@ -95,11 +112,7 @@ def run_experiment(
     data: pd.DataFrame | None = None,
     save: bool = True,
 ) -> dict:
-    df = load_feature_table() if data is None else data
-    df = df[df["season"] >= cfg.train_first_season]
-    if cfg.mask_alignment_before is not None:
-        df = df.copy()
-        df.loc[df["season"] < cfg.mask_alignment_before, ALIGNMENT_FEATURES] = np.nan
+    df = prepare_data(cfg, load_feature_table() if data is None else data)
     tr, va, te = (df[split.mask(df["season"], p)] for p in ("train", "val", "test"))
 
     result: dict[str, Any] = {

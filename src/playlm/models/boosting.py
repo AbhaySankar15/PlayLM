@@ -28,10 +28,12 @@ class BoostingModel:
         )
         self.seed = seed
 
-    def fit(self, X: pd.DataFrame, y: np.ndarray) -> BoostingModel:
+    def fit(
+        self, X: pd.DataFrame, y: np.ndarray, sample_weight: np.ndarray | None = None
+    ) -> BoostingModel:
         self.clf_ = HistGradientBoostingClassifier(
             early_stopping=False, random_state=self.seed, **self.params
-        ).fit(X[self.features].to_numpy(float), y)
+        ).fit(X[self.features].to_numpy(float), y, sample_weight=sample_weight)
         return self
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
