@@ -9,6 +9,7 @@ dependencies = [
     "pyarrow>=17",
     "scikit-learn>=1.5",
     "matplotlib>=3.9",
+    "nflreadpy>=0.1.5",
 ]
 
 [dependency-groups]
