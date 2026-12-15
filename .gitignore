@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data: never committed; reproducible from pipelines
+data/**
+!data/*/
+!data/*/.gitkeep
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
