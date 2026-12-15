@@ -1,0 +1,5 @@
+name = "m2_logreg_A"
+model = "logistic"
+tier = "A"
+[params]
+alpha = 1.0

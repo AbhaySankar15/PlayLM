@@ -30,7 +30,7 @@ def apply() -> None:
             "grid.linewidth": 0.8,
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "axes.titleweight": "semibold",
+            "axes.titleweight": "bold",
             "axes.titlesize": 12,
             "axes.titlelocation": "left",
             "font.size": 10,

@@ -1,0 +1,4 @@
+name = "m2_lookup_dd"
+model = "lookup"
+[params]
+m = 5.0

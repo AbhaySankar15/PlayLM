@@ -1,0 +1,6 @@
+name = "m2_logreg_spline_A"
+model = "logistic"
+tier = "A"
+[params]
+alpha = 0.1
+splines = true

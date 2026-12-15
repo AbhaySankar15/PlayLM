@@ -1,0 +1,211 @@
+{
+  "config": {
+    "name": "m2_logreg_A",
+    "model": "logistic",
+    "tier": "A",
+    "train_first_season": 1999,
+    "seed": 0,
+    "params": {
+      "alpha": 1.0
+    },
+    "features": null,
+    "drop_features": [],
+    "feature_list": [
+      "down",
+      "ydstogo",
+      "yardline_100",
+      "goal_to_go",
+      "qtr",
+      "half_seconds_remaining",
+      "game_seconds_remaining",
+      "score_differential",
+      "posteam_timeouts_remaining",
+      "defteam_timeouts_remaining",
+      "is_home",
+      "is_postseason",
+      "sea_spread",
+      "total_line",
+      "prev_call_pass",
+      "prev_call_run",
+      "prev_call_none",
+      "prev_yards",
+      "prev_first_down",
+      "prev_same_drive",
+      "game_pass_rate_so_far",
+      "game_plays_so_far",
+      "drive_plays_so_far"
+    ]
+  },
+  "split": {
+    "train": [
+      1999,
+      2021
+    ],
+    "val": [
+      2022,
+      2023
+    ],
+    "test": [
+      2024,
+      2025
+    ]
+  },
+  "git_commit": "4152063",
+  "events_sha": "3f06a0ebb4a76059",
+  "run_at": "2026-12-15T09:05:29+00:00",
+  "n_train": 25343,
+  "val": {
+    "n": 2169,
+    "pass_rate": 0.6496081143384048,
+    "accuracy": 0.6869525126786538,
+    "log_loss": 0.581388229600941,
+    "pseudo_r2": 0.10236498595793575,
+    "brier": 0.19870430743938897,
+    "auc": 0.7218258563370812,
+    "ece": 0.04628126210561717,
+    "per_class": {
+      "run": {
+        "precision": 0.5737704918032787,
+        "recall": 0.4144736842105263,
+        "f1": 0.48128342245989303,
+        "support": 760
+      },
+      "pass": {
+        "precision": 0.7253086419753086,
+        "recall": 0.8339247693399574,
+        "f1": 0.7758336084516342,
+        "support": 1409
+      }
+    }
+  },
+  "test": {
+    "n": 2297,
+    "pass_rate": 0.5951240748802786,
+    "accuracy": 0.6604266434479756,
+    "log_loss": 0.6130289985539573,
+    "pseudo_r2": 0.09172710628947567,
+    "brier": 0.20991620843987605,
+    "auc": 0.7144787659972784,
+    "ece": 0.024996190641460525,
+    "per_class": {
+      "run": {
+        "precision": 0.6,
+        "recall": 0.4838709677419355,
+        "f1": 0.5357142857142857,
+        "support": 930
+      },
+      "pass": {
+        "precision": 0.6897220426632191,
+        "recall": 0.7805413313825896,
+        "f1": 0.7323266986959506,
+        "support": 1367
+      }
+    }
+  },
+  "test_by_season": {
+    "2024": {
+      "n": 1072,
+      "pass_rate": 0.6697761194029851,
+      "accuracy": 0.7024253731343284,
+      "log_loss": 0.5745718843179295,
+      "pseudo_r2": 0.09421676528070577,
+      "brier": 0.1932285301859937,
+      "auc": 0.7321302110381946,
+      "ece": 0.05665849549764102,
+      "per_class": {
+        "run": {
+          "precision": 0.5675675675675675,
+          "recall": 0.4152542372881356,
+          "f1": 0.4796084828711256,
+          "support": 354
+        },
+        "pass": {
+          "precision": 0.7453874538745388,
+          "recall": 0.8440111420612814,
+          "f1": 0.7916394513389942,
+          "support": 718
+        }
+      }
+    },
+    "2025": {
+      "n": 1225,
+      "pass_rate": 0.529795918367347,
+      "accuracy": 0.6236734693877551,
+      "log_loss": 0.6466828977058121,
+      "pseudo_r2": 0.064636305288298,
+      "brier": 0.22451962973633466,
+      "auc": 0.6845948895737031,
+      "ece": 0.033461251919014404,
+      "per_class": {
+        "run": {
+          "precision": 0.6171079429735234,
+          "recall": 0.5260416666666666,
+          "f1": 0.5679475164011246,
+          "support": 576
+        },
+        "pass": {
+          "precision": 0.6280653950953679,
+          "recall": 0.7103235747303543,
+          "f1": 0.6666666666666666,
+          "support": 649
+        }
+      }
+    }
+  },
+  "test_reliability": [
+    {
+      "bin": 1,
+      "n": 14,
+      "mean_pred": 0.16834140252834467,
+      "frac_pass": 0.2857142857142857
+    },
+    {
+      "bin": 2,
+      "n": 73,
+      "mean_pred": 0.2620355507723193,
+      "frac_pass": 0.2602739726027397
+    },
+    {
+      "bin": 3,
+      "n": 221,
+      "mean_pred": 0.3572941972532309,
+      "frac_pass": 0.3438914027149321
+    },
+    {
+      "bin": 4,
+      "n": 442,
+      "mean_pred": 0.45236865345299976,
+      "frac_pass": 0.45475113122171945
+    },
+    {
+      "bin": 5,
+      "n": 581,
+      "mean_pred": 0.5501183986710071,
+      "frac_pass": 0.5490533562822719
+    },
+    {
+      "bin": 6,
+      "n": 375,
+      "mean_pred": 0.6469339973821864,
+      "frac_pass": 0.664
+    },
+    {
+      "bin": 7,
+      "n": 276,
+      "mean_pred": 0.751046727388825,
+      "frac_pass": 0.8260869565217391
+    },
+    {
+      "bin": 8,
+      "n": 227,
+      "mean_pred": 0.8451861769151747,
+      "frac_pass": 0.8898678414096917
+    },
+    {
+      "bin": 9,
+      "n": 88,
+      "mean_pred": 0.9404202258549922,
+      "frac_pass": 0.7840909090909091
+    }
+  ]
+}

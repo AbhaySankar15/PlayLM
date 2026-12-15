@@ -1,0 +1,5 @@
+name = "m2_lookup_ddz"
+model = "lookup"
+[params]
+m = 5.0
+use_field_zone = true

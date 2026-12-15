@@ -101,7 +101,7 @@ def fig_situation(sit, path):
     axes[0].set_ylabel("Pass rate")
     axes[0].legend(loc="upper left", fontsize=8)
     fig.suptitle(
-        "Pass rate by down and distance, by head coach", x=0.01, ha="left", fontweight="semibold"
+        "Pass rate by down and distance, by head coach", x=0.01, ha="left", fontweight="bold"
     )
     fig.tight_layout()
     fig.savefig(path)
