@@ -32,7 +32,7 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
   - Season-level pass rate moves within 0.51–0.67 and does not trend.
   - Shotgun/no-huddle aren't recorded before about 2009.
 - **Decision:** treat the training window as an experiment parameter. Default: train on all seasons from 1999 with era/regime features. Tier B uses only 2009+ data, or masks alignment before 2009. Compare window choices in M2/M3 instead of guessing.
-- **Update (M3 evidence):** train on **all seasons from 1999**. This was chosen on validation: log loss 0.517 for 1999+, vs 0.520, 0.526 and 0.544 for 2009+, 2012+ and 2016+ (boosting, A_full). The test and rolling-origin results agree but were not used to choose. Tier B masks alignment before 2009 (D11).
+- **Update (M3 evidence):** train on **all seasons from 1999**. This was chosen on validation: log loss 0.517 for 1999+, vs 0.520, 0.523 and 0.543 for 2009+, 2012+ and 2016+ (boosting, A_full). The test and rolling-origin results agree but were not used to choose. Tier B masks alignment before 2009 (D11).
 
 ## D5 · Split scheme & test-set policy · 2026-12-15 · provisional (owner review)
 - **Split:** train 1999–2021, validation 2022–2023, test 2024–2025, all by whole seasons (`playlm.splits.DEFAULT_SPLIT`). 2026 (partial) is a future "live" holdout.
@@ -63,7 +63,7 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 
 ## D11 · Alignment masking before 2009 · 2026-12-15 · provisional
 - Shotgun/no-huddle are set to NaN for seasons < 2009 (`mask_alignment_before = 2009`), and the model trains on 1999+.
-- Beats both 2009+ only and unmasked data on validation. On test it's slightly better than 2009+ only (−0.005, CI includes 0).
+- Beats both 2009+ only and unmasked data on validation. On test it's better than 2009+ only: −0.0066, CI [−0.012, −0.001] (after the D13 fix).
 
 ## D12 · Results hygiene · 2026-12-15 · accepted
 - Hypotheses are pre-registered in STATUS.md before each milestone's test evaluation. Post-hoc additions are labeled as such. Model comparisons report game-clustered bootstrap CIs.

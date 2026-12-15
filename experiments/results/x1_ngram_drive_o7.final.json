@@ -53,9 +53,9 @@
       2025
     ]
   },
-  "git_commit": "b5015eb",
-  "events_sha": "3f06a0ebb4a76059",
-  "run_at": "2026-12-15T09:14:25+00:00",
+  "git_commit": "b893b92",
+  "events_sha": "c5912cc20da1c966",
+  "run_at": "2026-12-15T09:22:40+00:00",
   "n_train": 25343,
   "val": {
     "n": 2169,
