@@ -6,8 +6,8 @@ Written 2026-12-15 after M3 and the X1 n-gram study.
 ## 1. The question M4 must answer
 Can a model that *reads the game as a sequence* learn what our hand-built features encode,
 or more, and beat boosted trees on the same split?
-- Tier A target to beat: `m3_gbm_A_full`, test log loss 0.539.
-- Tier B target to beat: `m3_gbm_B_full_mask1999`, test log loss 0.513.
+- Tier A target to beat: `m3_gbm_A_full`, test log loss 0.539 (accuracy 0.710).
+- Tier B target to beat: `m3_gbm_B_full_mask1999`, test log loss 0.513 (accuracy 0.734).
 
 A useful answer has three parts:
 1. Does it match boosting?
@@ -19,7 +19,7 @@ A useful answer has three parts:
 |---|---|
 | Pure call-token n-grams explain ~2% of uncertainty (X1, H4) | A "language model over P/R tokens" will be weak. **Tokens must carry more than the call.** |
 | Outcome-aware tokens help a lot without situation (X1, H5), and add nothing once the situation is known | The sequence's value is mostly that it *reconstructs the game state*. Feeding the state explicitly is cheaper than making the model infer it. |
-| Last 2–3 calls and clock/score are the only significant feature groups (M3 ablation) | Short-range sequence effects are real but small, about 0.004 log loss. |
+| Only the last 2–3 calls group is significant in the M3 ablation (+0.0035); all group effects are under 0.005 | Short-range sequence effects are real but small, and the hand-built features add only a borderline gain. |
 | More history is better (1999+ beats 2016+) | ~30k targets is small for neural nets. Expect overfitting; use regularization and several seeds. |
 | 2025 early-season over-prediction | **Long context** (previous games) is the most promising place for a sequence model to beat fixed features. |
 

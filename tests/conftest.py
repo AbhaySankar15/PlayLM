@@ -38,6 +38,10 @@ def make_raw(rows: list[dict]) -> pl.DataFrame:
         shotgun=0.0,
         no_huddle=0.0,
         yards_gained=0.0,
+        timeout=0.0,
+        timeout_team=None,
+        posteam_timeouts_remaining=3.0,
+        defteam_timeouts_remaining=3.0,
     )
     out = []
     for i, r in enumerate(rows):

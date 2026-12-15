@@ -140,8 +140,20 @@ def build_events_from_frame(raw: pl.DataFrame | pl.LazyFrame, team: str = TEAM) 
     noplay = (play_type == "no_play").alias("is_no_play")
 
     keep = ID_COLUMNS + PRESNAP_COLUMNS + ALIGNMENT_COLUMNS + OUTCOME_COLUMNS
+    # nflverse records a timeout/challenge charged on the same row as a snap *after* the
+    # decrement, so the row's timeout counts are post-play. Add the charged timeout back to
+    # restore the pre-snap value (found by independent review; 92 SEA rows 1999-2025).
+    charged = pl.col("timeout").fill_null(0) == 1
+    presnap_timeouts = [
+        (
+            pl.col(f"{side}_timeouts_remaining")
+            + (charged & (pl.col("timeout_team") == pl.col(side))).cast(pl.Float64)
+        ).alias(f"{side}_timeouts_remaining")
+        for side in ("posteam", "defteam")
+    ]
     events = (
         lf.filter((pl.col("posteam") == team) & play_type.is_in(SCRIMMAGE_PLAY_TYPES))
+        .with_columns(*presnap_timeouts)
         .with_columns(call, two_point, aborted, noplay, _sea_coach())
         .filter(pl.col("call").is_not_null())  # drops pre-snap penalties with no call
         .with_columns(
