@@ -22,4 +22,5 @@ directional and will change based on results.
 ## Ideas backlog (needs owner decision)
 - Opponent defensive context from league-wide PBP (data already downloaded): opponent run/pass defense efficiency to date. Scope expansion, so it needs explicit approval (PROJECT.md).
 - Curated OC table (2024 vs 2025 style shift).
+- Regime-aware training (owner concern, D4): recency-weighted samples, coach/OC regime features, per-regime evaluation.
 - Rolling-origin evaluation (train ≤ year t, test t+1, for every t) for more robust conclusions than a single split.
