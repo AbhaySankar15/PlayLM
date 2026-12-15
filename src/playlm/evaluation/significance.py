@@ -49,3 +49,16 @@ def paired_bootstrap(
         "accuracy_diff": float(acc_diff.mean()),
         "accuracy_diff_ci": [float(np.quantile(acc_b, 0.025)), float(np.quantile(acc_b, 0.975))],
     }
+
+
+def bootstrap_log_loss(
+    y: np.ndarray, p: np.ndarray, groups: np.ndarray, n_boot: int = 2000, seed: int = 0
+) -> tuple[float, float, float]:
+    """Mean log loss and its 95% game-bootstrap interval."""
+    ll = _per_play_log_loss(np.asarray(y, float), np.asarray(p, float))
+    agg = pd.DataFrame({"g": groups, "ll": ll}).groupby("g")["ll"].agg(["sum", "size"])
+    sums = agg.to_numpy()
+    idx = np.random.default_rng(seed).integers(0, len(agg), size=(n_boot, len(agg)))
+    b = sums[idx].sum(axis=1)
+    boot = b[:, 0] / b[:, 1]
+    return float(ll.mean()), float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975))
