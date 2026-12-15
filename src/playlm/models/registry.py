@@ -9,6 +9,7 @@ from playlm.models.base import PassModel
 from playlm.models.baselines import PriorModel, SituationLookup
 from playlm.models.boosting import BoostingModel
 from playlm.models.linear import LogisticModel
+from playlm.models.ngram import NGramModel
 
 Factory = Callable[[list[str], dict[str, Any], int], PassModel]
 
@@ -17,6 +18,7 @@ REGISTRY: dict[str, Factory] = {
     "lookup": lambda feats, params, seed: SituationLookup(**params),
     "logistic": lambda feats, params, seed: LogisticModel(feats, seed=seed, **params),
     "boosting": lambda feats, params, seed: BoostingModel(feats, seed=seed, **params),
+    "ngram": lambda feats, params, seed: NGramModel(**params),
 }
 
 

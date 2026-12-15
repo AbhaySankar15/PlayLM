@@ -1,0 +1,6 @@
+name = "x1_ngram_driveoutcome_o4"
+model = "ngram"
+[params]
+order = 4
+m = 10.0
+scope = "drive_outcome"

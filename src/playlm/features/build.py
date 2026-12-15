@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from playlm.features.engineered import ENGINEERED, tendency_features, within_game_features
+from playlm.features.tokens import add_token_histories
 
 SITUATION_FEATURES = [
     "down",
@@ -115,6 +116,7 @@ def build_features(events: pd.DataFrame) -> pd.DataFrame:
             add_history_features(ev),
             within_game_features(ev),
             tendency_features(ev),
+            add_token_histories(ev),
             ev[ALIGNMENT_FEATURES].astype(float),
         ],
         axis=1,

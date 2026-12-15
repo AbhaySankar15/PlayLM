@@ -1,0 +1,6 @@
+name = "x1_ngram_drive_o7"
+model = "ngram"
+[params]
+order = 7
+m = 10.0
+scope = "drive"

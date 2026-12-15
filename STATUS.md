@@ -17,6 +17,12 @@ Sprints 1–3 (M1 data, M2 baselines, M3 boosting + features + ablations) **comp
 - Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
 - Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
 
+## X1 pre-registered hypotheses (sequence baselines, written before test evaluation)
+Validation result: pure call-sequence n-grams barely beat the base rate (log loss 0.654 → 0.647). Outcome-aware tokens reach 0.606. Situation-conditioned n-grams reach 0.583, and outcome tokens add nothing on top of situation.
+- **H4:** on test, the best pure call-token n-gram has pseudo-R² < 0.03.
+- **H5:** outcome-aware tokens beat call-only tokens on test, with a CI excluding 0.
+- **H6:** situation + sequence n-gram vs the situation-only lookup improves log loss by < 0.01.
+
 ## Sprint 3 results (M3), see `reports/benchmark_m3.md` and figures `m3_model_ladder.png`, `m3_ablation.png`
 - New code:
   - `playlm.features.engineered`: 6 feature groups. Cross-game tendencies are computed from earlier games only. Leakage tests cover both within-game and cross-game isolation, and a deliberately planted leak was confirmed to fail them.
