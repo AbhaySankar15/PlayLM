@@ -32,6 +32,7 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
   - Season-level pass rate moves within 0.51–0.67 and does not trend.
   - Shotgun/no-huddle aren't recorded before about 2009.
 - **Decision:** treat the training window as an experiment parameter. Default: train on all seasons from 1999 with era/regime features. Tier B uses only 2009+ data, or masks alignment before 2009. Compare window choices in M2/M3 instead of guessing.
+- **Update (M3 evidence):** train on **all seasons from 1999**. Shorter windows (2009+/2012+/2016+) are significantly worse on test. Tier B masks alignment before 2009 (D11).
 
 ## D5 · Split scheme & test-set policy · 2026-12-15 · provisional (owner review)
 - **Split:** train 1999–2021, validation 2022–2023, test 2024–2025, all by whole seasons (`playlm.splits.DEFAULT_SPLIT`). 2026 (partial) is a future "live" holdout.
@@ -55,3 +56,14 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 - Experiments are TOML configs in `experiments/configs/<milestone>/`. Results are JSON in `experiments/results/` (committed), with config, git commit (`-dirty` flag), events hash and metrics. Predictions go to `data/processed/predictions/` (not committed).
 - **Rationale:** plain files, zero extra dependencies, diffable. MLflow etc. would be overkill at this scale.
 - Multi-class targets (M5) will need the interface generalized.
+
+## D10 · Primary classical model · 2026-12-15 · provisional
+- scikit-learn `HistGradientBoostingClassifier`: no new dependency, native NaN handling, well calibrated here (test ECE ≈ 0.02–0.03), so no post-hoc calibration needed yet. Hyperparameters come from a 28-point random search on validation; the landscape was flat.
+- **Alternatives:** LightGBM/XGBoost. Not needed at 30k rows; revisit only if speed or features (monotone constraints, SHAP) require it.
+
+## D11 · Alignment masking before 2009 · 2026-12-15 · provisional
+- Shotgun/no-huddle are set to NaN for seasons < 2009 (`mask_alignment_before = 2009`), and the model trains on 1999+.
+- Beats both 2009+ only and unmasked data on validation. On test it's slightly better than 2009+ only (−0.005, CI includes 0).
+
+## D12 · Results hygiene · 2026-12-15 · accepted
+- Hypotheses are pre-registered in STATUS.md before each milestone's test evaluation. Post-hoc additions are labeled as such. Model comparisons report game-clustered bootstrap CIs.

@@ -22,7 +22,7 @@ import pandas as pd
 from playlm.config import PROCESSED_DIR, PROJECT_ROOT
 from playlm.data.plays import events_path, load_events
 from playlm.evaluation.metrics import evaluate, reliability_table
-from playlm.features.build import TIERS, build_features
+from playlm.features.build import ALIGNMENT_FEATURES, TIERS, build_features
 from playlm.models.registry import make_model
 from playlm.splits import DEFAULT_SPLIT, SeasonSplit
 
@@ -40,6 +40,9 @@ class ExperimentConfig:
     params: dict[str, Any] = field(default_factory=dict)
     features: list[str] | None = None  # explicit override (ablations)
     drop_features: list[str] = field(default_factory=list)
+    # Set alignment features (shotgun/no-huddle) to NaN before this season, where the
+    # source data does not record them reliably (see docs/data_dictionary.md).
+    mask_alignment_before: int | None = None
 
     @classmethod
     def from_toml(cls, path: Path) -> ExperimentConfig:
@@ -94,6 +97,9 @@ def run_experiment(
 ) -> dict:
     df = load_feature_table() if data is None else data
     df = df[df["season"] >= cfg.train_first_season]
+    if cfg.mask_alignment_before is not None:
+        df = df.copy()
+        df.loc[df["season"] < cfg.mask_alignment_before, ALIGNMENT_FEATURES] = np.nan
     tr, va, te = (df[split.mask(df["season"], p)] for p in ("train", "val", "test"))
 
     result: dict[str, Any] = {

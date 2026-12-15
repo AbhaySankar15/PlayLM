@@ -4,7 +4,7 @@ Predicting the Seattle Seahawks' next offensive play before the snap, using hist
 tendencies, game context and the sequence of previous plays. The framing is similar to
 next-token prediction in language models: each play is a "token" in a game-long sequence.
 
-> **Status:** data pipeline built (M1). No models yet. See
+> **Status:** M3 complete (data pipeline, baselines, gradient boosting, ablations). See
 > [STATUS.md](STATUS.md) and [ROADMAP.md](ROADMAP.md).
 
 ## Quickstart
@@ -18,7 +18,21 @@ uv run ruff check . && uv run ruff format --check .
 
 uv run python -m playlm.pipelines.build_data    # download nflverse PBP (cached) + build SEA events
 uv run python -m playlm.pipelines.data_report   # regenerate reports/data_profile.md + figures
+uv run python -m playlm.pipelines.run_experiments experiments/configs/m3/*.toml --final
+uv run python -m playlm.pipelines.benchmark_report --prefix m3 --reference m3_gbm_A_full
+uv run python -m playlm.pipelines.m3_figures
 ```
+
+## Results so far
+
+Test seasons 2024–2025 (2,297 Seahawks run/pass calls). Models are trained only on earlier seasons.
+
+![model ladder](reports/figures/m3_model_ladder.png)
+
+- **Tier A** sees only information available before the snap: down, distance, field position, clock, score, pre-game line, and the plays already run in the game. It calls **70.4%** of plays correctly, against 59.5% for always guessing "pass".
+- **Tier B** also sees whether the offense lined up in shotgun or no-huddle. It reaches **73.3%**.
+- Probabilities are well calibrated. When the model says 70% pass, about 70% are passes.
+- Full benchmarks: [M2](reports/benchmark_m2.md), [M3](reports/benchmark_m3.md). Data profile: [reports/data_profile.md](reports/data_profile.md).
 
 ## Project docs
 

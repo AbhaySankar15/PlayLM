@@ -8,7 +8,7 @@ n-gram/Markov sequence baselines, error analysis, figures and an M4 design doc. 
 Major decisions are made **provisionally** and flagged in DECISIONS.md for owner review.
 
 ## Current phase
-Sprint 1 (M1) and Sprint 2 (M2 end-to-end run/pass) **complete**. Next: Sprint 3 (M3 gradient boosting, engineered features, ablations).
+Sprints 1–3 (M1 data, M2 baselines, M3 boosting + features + ablations) **complete**. Now: the agreed extras (n-gram/Markov sequence baselines, error analysis, M4 design doc). No torch until the owner reviews.
 
 ## Sprint 1 results
 - `playlm.data.acquire`: idempotent, atomic, provenance-tracked download of nflverse PBP 1999–2026 (373 MB raw).
@@ -16,6 +16,35 @@ Sprint 1 (M1) and Sprint 2 (M2 end-to-end run/pass) **complete**. Next: Sprint 3
   - Leakage-relevant columns are grouped explicitly (presnap / alignment / outcome / banned).
 - Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
 - Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
+
+## Sprint 3 results (M3), see `reports/benchmark_m3.md` and figures `m3_model_ladder.png`, `m3_ablation.png`
+- New code:
+  - `playlm.features.engineered`: 6 feature groups. Cross-game tendencies are computed from earlier games only. Leakage tests cover both within-game and cross-game isolation, and a deliberately planted leak was confirmed to fail them.
+  - `HistGradientBoosting` model.
+  - `evaluation.significance`: paired bootstrap that resamples whole games.
+  - `mask_alignment_before` option, which marks shotgun/no-huddle as unknown before 2009.
+- **Best test results (2024–25):**
+  - Tier A (boosting + football features): accuracy 0.704, log loss 0.539, AUC 0.785.
+  - Tier B (masked, trained 1999+): accuracy **0.733**, log loss **0.513**, AUC 0.814, ECE 0.026.
+  - For comparison, always guessing the base rate gives accuracy 0.595 and log loss 0.675.
+- **Lessons:**
+  1. Boosted trees beat spline logistic regression clearly; the gap is the model capturing interactions.
+  2. Football features add a small but real gain on test: −0.008 log loss, 95% CI [−0.016, −0.000].
+  3. Groups whose removal hurts, with the CI excluding 0: last 2–3 calls and streaks; clock/score context; previous play and game pass rate. No individual effect is above 0.005 log loss. *(8 comparisons, CIs not adjusted for multiple testing.)*
+  4. **More history is better.** Training from 2016 instead of 1999 costs +0.030 log loss. The overall decision patterns are stable over 27 years.
+  5. Masking unreliable pre-2009 shotgun data and training on everything beats both dropping those seasons and trusting the bad values.
+  6. Cross-game tendency features don't help, and slightly hurt in 2025. A lagging measure of last season misleads right after a style change.
+
+## M3 pre-registered hypotheses (written 2026-12-15, before any M3 test-set evaluation)
+Outcomes (added after evaluation):
+- H1 **rejected**: the 2025 effect went the other way (−0.0033, CI [−0.009, +0.003]).
+- H2 **confirmed** for both tiers.
+- H3 **weakly rejected**: there was a small significant test gain.
+- Masked Tier B variants were added *after* the first M3 test run, selected on validation only.
+
+- **H1:** cross-game tendency features help more on 2025, the style-shift season, than on 2024. Check: test log loss of `m3abl_A_full_minus_tendency` minus `m3_gbm_A_full`, per season.
+- **H2:** gradient boosting beats spline logistic regression on test for both tiers, by more than the game-bootstrap 95% CI.
+- **H3:** the engineered features (A_full vs A) give little or no test gain for boosting. Validation shows a 0.000 difference.
 
 ## Sprint 2 results (M2), see `reports/benchmark_m2.md`
 - Leakage-safe features (`playlm.features.build`):

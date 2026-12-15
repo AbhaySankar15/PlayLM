@@ -14,6 +14,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from playlm.features.engineered import ENGINEERED, tendency_features, within_game_features
+
 SITUATION_FEATURES = [
     "down",
     "ydstogo",
@@ -45,7 +47,10 @@ ALIGNMENT_FEATURES = ["shotgun", "no_huddle"]
 
 TIER_A = SITUATION_FEATURES + HISTORY_FEATURES
 TIER_B = TIER_A + ALIGNMENT_FEATURES
-TIERS = {"A": TIER_A, "B": TIER_B}
+TIER_A_FULL = TIER_A + ENGINEERED
+TIER_B_FULL = TIER_B + ENGINEERED
+# "A"/"B" are the M2 feature sets (kept frozen so M2 results stay reproducible).
+TIERS = {"A": TIER_A, "B": TIER_B, "A_full": TIER_A_FULL, "B_full": TIER_B_FULL}
 
 
 def add_situation_features(ev: pd.DataFrame) -> pd.DataFrame:
@@ -108,6 +113,8 @@ def build_features(events: pd.DataFrame) -> pd.DataFrame:
         [
             add_situation_features(ev),
             add_history_features(ev),
+            within_game_features(ev),
+            tendency_features(ev),
             ev[ALIGNMENT_FEATURES].astype(float),
         ],
         axis=1,

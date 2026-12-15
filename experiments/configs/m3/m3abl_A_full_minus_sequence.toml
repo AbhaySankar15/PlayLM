@@ -1,0 +1,11 @@
+name = "m3abl_A_full_minus_sequence"
+model = "boosting"
+tier = "A_full"
+train_first_season = 1999
+drop_features = ["prev2_call_pass", "prev2_call_run", "prev3_call_pass", "prev3_call_run", "pass_streak", "run_streak"]
+[params]
+learning_rate = 0.03
+max_iter = 300
+max_leaf_nodes = 31
+min_samples_leaf = 80
+l2_regularization = 0.0

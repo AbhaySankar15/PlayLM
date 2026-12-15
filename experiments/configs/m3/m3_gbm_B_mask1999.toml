@@ -1,0 +1,12 @@
+name = "m3_gbm_B_mask1999"
+model = "boosting"
+tier = "B"
+train_first_season = 1999
+mask_alignment_before = 2009
+
+[params]
+learning_rate = 0.03
+max_iter = 300
+max_leaf_nodes = 31
+min_samples_leaf = 80
+l2_regularization = 0.0
