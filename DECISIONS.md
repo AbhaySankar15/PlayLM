@@ -95,3 +95,11 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
   - Without position embeddings, it reached 0.533.
   - With ~400 training games, learned positions let the model memorize position-specific patterns.
 - **Decision:** no learned positions by default (`positions="none"`). A causal mask already tells each play which plays came before. The transformer got a fresh 30-config search for an equal budget. The first search is kept as `experiments/results/m4/*_v1_learned_positions.json`.
+
+## D17–D20 · Sprint 5: Seattle in league context · 2026-12-15 · accepted (owner)
+- **D17 Scope:** all 32 offenses as a comparison group. Seattle-only models and results stay unchanged. Neural league pretraining (M4b) stays out of scope.
+- **D18 Regime = play-caller** (owner: "the OC matches quite a bit, figure out who the playcaller is"). No public dataset exists, so a 2018–2026 team-season table is hand-built from yearly "who calls plays" reporting, with a source URL per row. Unsourced rows are `unknown` and excluded, never guessed. nflverse head-coach changes are a free backup signal.
+- **D19 Predictability:** situation-adjusted, i.e. the log-loss gain from team history over a situation-only league model on the same plays. Accuracy is used only as a plain-language companion.
+- **D20 Compute (owner: optimize, don't over-train):** reuse the M3 boosted-tree settings with no new searches. Train once per season; weekly re-training only for weeks 1–8 in the play-caller study.
+- **Order:** first the Seattle 1st-down check vs league (H18/H19, quick), then predictability and the play-caller study.
+- **Note:** the Seattle 2026 1st-down gap (−8.3 pts, game CI [−12.6, −3.8]; 2024 and 2025 within ±3) was found by exploratory slicing before H18 was written. H18/H19 test its league context, not its existence.

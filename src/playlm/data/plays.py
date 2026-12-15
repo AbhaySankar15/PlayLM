@@ -108,9 +108,9 @@ BANNED_COLUMNS = [
 SCRIMMAGE_PLAY_TYPES = ["pass", "run", "no_play", "qb_kneel", "qb_spike"]
 
 
-def _sea_coach() -> pl.Expr:
+def _team_coach(team: str = TEAM) -> pl.Expr:
     return (
-        pl.when(pl.col("home_team") == TEAM)
+        pl.when(pl.col("home_team") == team)
         .then(pl.col("home_coach"))
         .otherwise(pl.col("away_coach"))
         .alias("coach")
@@ -118,7 +118,7 @@ def _sea_coach() -> pl.Expr:
 
 
 def build_events_from_frame(raw: pl.DataFrame | pl.LazyFrame, team: str = TEAM) -> pl.DataFrame:
-    """Pure transformation: raw pbp rows -> ordered SEA offensive events with labels."""
+    """Pure transformation: raw pbp rows -> ordered offensive events of ``team`` with labels."""
     lf = raw.lazy() if isinstance(raw, pl.DataFrame) else raw
     is_pass = pl.col("pass") == 1
     is_rush = pl.col("rush") == 1
@@ -154,7 +154,7 @@ def build_events_from_frame(raw: pl.DataFrame | pl.LazyFrame, team: str = TEAM) 
     events = (
         lf.filter((pl.col("posteam") == team) & play_type.is_in(SCRIMMAGE_PLAY_TYPES))
         .with_columns(*presnap_timeouts)
-        .with_columns(call, two_point, aborted, noplay, _sea_coach())
+        .with_columns(call, two_point, aborted, noplay, _team_coach(team))
         .filter(pl.col("call").is_not_null())  # drops pre-snap penalties with no call
         .with_columns(
             (

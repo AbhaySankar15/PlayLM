@@ -1,0 +1,159 @@
+"""Pipeline: is Seattle's 2026 1st-down running unusual, or league-wide? (H18, H19)
+
+For every team-season 2024-2026, a model trained only on that team's earlier seasons predicts
+its run/pass calls (the same setup as Seattle's "static" model). The 1st-down gap is the actual
+minus the expected pass rate. A pooled league model trained on all teams' earlier seasons gives
+the league-level gap.
+
+Usage:
+    uv run python -m playlm.pipelines.seattle_context
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from playlm.config import FIGURES_DIR, PROJECT_ROOT  # noqa: E402
+from playlm.data.league import load_league_features  # noqa: E402
+from playlm.experiments import ExperimentConfig, fit_predict  # noqa: E402
+from playlm.reporting import md_table  # noqa: E402
+from playlm.viz import style  # noqa: E402
+
+CFG = ExperimentConfig.from_toml(PROJECT_ROOT / "experiments/configs/m3/m3_gbm_A_full.toml")
+SEASONS = [2024, 2025, 2026]
+OUT = PROJECT_ROOT / "experiments" / "results" / "league" / "seattle_context.json"
+N_BOOT = 2000
+
+
+def _gap_ci(g: pd.DataFrame, rng: np.random.Generator) -> tuple[float, float, float]:
+    """Pass-rate gap (actual - expected) with a game-bootstrap 95% CI."""
+    per = g.groupby("game_id").agg(y=("y", "sum"), p=("p", "sum"), n=("y", "size"))
+    gap = (per["y"].sum() - per["p"].sum()) / per["n"].sum()
+    idx = rng.integers(0, len(per), size=(N_BOOT, len(per)))
+    arr = per[["y", "p", "n"]].to_numpy()
+    s = arr[idx].sum(axis=1)
+    draws = (s[:, 0] - s[:, 1]) / s[:, 2]
+    return float(gap), *np.percentile(draws, [2.5, 97.5]).tolist()
+
+
+def predictions(df: pd.DataFrame) -> pd.DataFrame:
+    parts = []
+    for s in SEASONS:
+        for _team, g in df[df["season"] <= s].groupby("team"):
+            train, test = g[g["season"] < s], g[g["season"] == s]
+            parts.append(test.assign(p=fit_predict(CFG, train, test), model="own_history"))
+        train, test = df[df["season"] < s], df[df["season"] == s]
+        parts.append(test.assign(p=fit_predict(CFG, train, test), model="league_pooled"))
+        print(f"season {s} done", flush=True)
+    return pd.concat(parts, ignore_index=True)
+
+
+def summarize(pred: pd.DataFrame) -> pd.DataFrame:
+    rng = np.random.default_rng(0)
+    rows = []
+    first = pred[pred["down"] == 1]
+    for (model, season, team), g in first.groupby(["model", "season", "team"]):
+        gap, lo, hi = _gap_ci(g, rng)
+        rows.append(
+            {"model": model, "season": season, "team": team, "n": len(g),
+             "actual": g["y"].mean(), "expected": g["p"].mean(), "gap": gap, "lo": lo, "hi": hi}
+        )  # fmt: skip
+    for (model, season), g in first.groupby(["model", "season"]):
+        gap, lo, hi = _gap_ci(g, rng)
+        rows.append(
+            {"model": model, "season": season, "team": "LEAGUE", "n": len(g),
+             "actual": g["y"].mean(), "expected": g["p"].mean(), "gap": gap, "lo": lo, "hi": hi}
+        )  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def figure(tab: pd.DataFrame) -> None:
+    style.apply()
+    t = tab[(tab["model"] == "own_history") & (tab["season"] == 2026) & (tab["team"] != "LEAGUE")]
+    t = t.sort_values("gap")
+    fig, ax = plt.subplots(figsize=(8, 7))
+    y = np.arange(len(t))[::-1]
+    colors = [style.SERIES[1] if tm == "SEA" else style.NEUTRAL for tm in t["team"]]
+    ax.hlines(y, t["lo"], t["hi"], color=colors, lw=2, alpha=0.6)
+    ax.scatter(t["gap"], y, color=colors, s=40, zorder=3, edgecolor=style.SURFACE, lw=1.5)
+    ax.axvline(0, color=style.TEXT_2, lw=1)
+    ax.set_yticks(y, t["team"], fontsize=8)
+    ax.grid(axis="y", visible=False)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("1st-down pass rate: actual minus expected from the team's own history")
+    ax.set_title("2026: who is running more on 1st down than their history predicts?", pad=12)
+    fig.text(0.01, 0.01, "PlayLM · 95% game-bootstrap CIs · data: nflverse, through week 14",
+             fontsize=7, color=style.TEXT_2)  # fmt: skip
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    fig.savefig(FIGURES_DIR / "league_2026_first_down_gap.png", dpi=200)
+
+
+def report(tab: pd.DataFrame) -> str:
+    own = tab[(tab["model"] == "own_history") & (tab["team"] != "LEAGUE")]
+    t26 = own[own["season"] == 2026].sort_values("gap").reset_index(drop=True)
+    sea_rank = int(t26.index[t26["team"] == "SEA"][0]) + 1
+    league = tab[(tab["model"] == "league_pooled") & (tab["team"] == "LEAGUE")]
+    l26 = league[league["season"] == 2026].iloc[0]
+    hist = own[own["season"] < 2026]["gap"]
+    sea = t26[t26["team"] == "SEA"].iloc[0]
+    pct = float((hist <= sea["gap"]).mean())
+    fmt = lambda r: f"{r.gap:+.3f} [{r.lo:+.3f}, {r.hi:+.3f}]"  # noqa: E731
+    lines = [
+        "# Seattle 2026 in league context (generated)",
+        "",
+        "Generated by `uv run python -m playlm.pipelines.seattle_context`. Model: "
+        "`m3_gbm_A_full` settings (no tuning). `own_history` = trained on that team's earlier "
+        "seasons only; `league_pooled` = trained on all teams' earlier seasons. Gap = actual "
+        "minus expected 1st-down pass rate; 95% CIs resample games.",
+        "",
+        f"- **Seattle 2026:** {fmt(sea)} on {int(sea.n)} 1st-down plays. Rank {sea_rank} of "
+        f"{len(t26)} (1 = most run-leaning vs own history).",
+        f"- **H18** (Seattle in the most run-leaning quarter): "
+        f"**{'confirmed' if sea_rank <= len(t26) // 4 else 'rejected'}**.",
+        f"- **League 2026 (pooled model):** {fmt(l26)}. **H19** (league gap within ±2 pts): "
+        f"**{'confirmed' if abs(l26.gap) <= 0.02 else 'rejected'}**.",
+        f"- **How rare is Seattle's gap?** {pct:.1%} of the 64 team-seasons in 2024–25 had a "
+        "gap this negative or more.",
+        "",
+        "## 2026, every team (own-history model)",
+        "",
+        md_table(t26, index=False),
+        "",
+        "## League-level gap by season (pooled model)",
+        "",
+        md_table(league, index=False),
+        "",
+        "## 2024–25 own-history gaps (reference distribution)",
+        "",
+        md_table(own[own["season"] < 2026]["gap"].describe().to_frame()),
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--report-only", action="store_true", help="re-render from saved JSON")
+    args = p.parse_args(argv)
+    if args.report_only:
+        tab = pd.DataFrame(json.loads(OUT.read_text()))
+    else:
+        df = load_league_features(range(1999, 2027))
+        tab = summarize(predictions(df))
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps(tab.to_dict(orient="records"), indent=1) + "\n")
+    figure(tab)
+    md = report(tab)
+    (PROJECT_ROOT / "reports" / "seattle_2026_context.md").write_text(md)
+    print(md[:1500])
+
+
+if __name__ == "__main__":
+    main()

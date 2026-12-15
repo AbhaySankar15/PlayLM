@@ -1,4 +1,4 @@
-# Sprint 5 plan (PROPOSED, awaiting owner approval): Seattle in league context
+# Sprint 5 plan (ACCEPTED 2026-12-15, see DECISIONS D17–D20): Seattle in league context
 
 **Goal.** Turn the Seahawks findings into claims with real statistical power by measuring every
 NFL offense the same way. Seattle stays the focus; the league is the comparison group.
