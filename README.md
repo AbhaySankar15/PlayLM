@@ -37,6 +37,15 @@ being built. 2026 (new offensive coordinator Brian Fleury) was held back as a li
    (57.3% vs 53.7%). That lean is suggestive but not conclusive: the game-level 95% CI on the gap
    is [−0.4, +7.1] points.
 
+6. **Seattle 2026 vs the league: 1st-down running.** A model trained on each team's own
+   history expects Seattle to pass on 49.5% of 1st downs; they pass on 39.2% (gap −10.3 pts,
+   CI [−15.8, −4.7]). That is 3rd of 32 teams. The league as a whole drifts only about −2 pts a
+   year. Only 3 of 96 team-seasons in 2024–26 shifted further, led by the 2024 Eagles (−16.5).
+   This effect was found by exploration and then tested against the league (H18/H19,
+   [report](reports/seattle_2026_context.md)).
+
+   ![1st-down gap by team, 2026](reports/figures/league_2026_first_down_gap.png)
+
 Write-ups: [M3 benchmark](reports/benchmark_m3.md) · [sequence models](reports/benchmark_m4.md) ·
 [weekly updates & 2026](reports/regime_adaptation.md) · [rolling back-tests](reports/rolling_origin.md) ·
 [data profile](reports/data_profile.md).
