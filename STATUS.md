@@ -74,6 +74,12 @@ Owner additions (2026-12-15): recency weighting by season, regime-aware training
 - **H13 (in-season offset):** the offset reduces the early-2025 over-prediction of passing. For weeks 1-4, |mean predicted − actual pass rate| is smaller than for the no-update model.
 - **H14 (live 2026):** the best adaptive variant beats the no-update model on 2026. The gain is smaller than in 2025, because Fleury reportedly kept much of Kubiak's scheme and 2025 is already recent data.
 
+**Pre-registered M4 hypotheses (agreed in the sprint plan, before any test run):**
+- **H7:** GRU/transformer land within the CI of boosting (`m3_gbm_A_full`, test log loss 0.539). Neither is significantly better nor worse.
+- **H8:** a raw-input sequence model (no hand-built features) matches boosting *with* features.
+- **H9:** in 2025 weeks 1-4, the sequence models are no better than boosting. Game-only context can't adapt across games.
+- **H10:** the learning curve (training from 2015 / 2009 / 1999) still improves at full data. If so, the models are data-limited and M4b (league pretraining) is worth revisiting.
+
 ## Built so far (code map)
 - **Data:**
   - `playlm.data.acquire`: cached, provenance-tracked nflverse download.
