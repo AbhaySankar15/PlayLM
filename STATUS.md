@@ -8,7 +8,7 @@ n-gram/Markov sequence baselines, error analysis, figures and an M4 design doc. 
 Major decisions are made **provisionally** and flagged in DECISIONS.md for owner review.
 
 ## Current phase
-Sprint 1 (M1 data discovery) **complete**. Next: Sprint 2 (M2 minimal end-to-end run/pass).
+Sprint 1 (M1) and Sprint 2 (M2 end-to-end run/pass) **complete**. Next: Sprint 3 (M3 gradient boosting, engineered features, ablations).
 
 ## Sprint 1 results
 - `playlm.data.acquire`: idempotent, atomic, provenance-tracked download of nflverse PBP 1999–2026 (373 MB raw).
@@ -17,7 +17,30 @@ Sprint 1 (M1 data discovery) **complete**. Next: Sprint 2 (M2 minimal end-to-end
 - Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
 - Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
 
-## Key findings (all from `reports/data_profile.md`)
+## Sprint 2 results (M2), see `reports/benchmark_m2.md`
+- Leakage-safe features (`playlm.features.build`):
+  - **Tier A:** situation + pre-game context + previous-play history.
+  - **Tier B:** Tier A + shotgun/no-huddle.
+  - Tests check that changing any play's outcome never changes its own or earlier features.
+- Evaluation module, config-driven experiment runner, and a generated benchmark report with a reliability diagram. 29 tests pass.
+- Test (2024–25) results:
+
+  | Model | Accuracy | Log loss | AUC |
+  |---|---|---|---|
+  | Prior (always the base rate) | 0.595 | 0.675 | 0.50 |
+  | Down × distance lookup | 0.626 | 0.623 | 0.675 |
+  | Logistic regression, Tier A | 0.660 | 0.613 | 0.714 |
+  | Spline logistic regression, Tier A | 0.673 | 0.591 | 0.732 |
+  | **Spline logistic regression, Tier B (2009+)** | **0.722** | **0.551** | **0.781** |
+
+- Lessons:
+  1. Non-linear effects matter: splines beat plain logistic regression by 0.022 in log loss.
+  2. Shotgun/no-huddle add about 5 accuracy points. Much of that is the formation "giving away" the call.
+  3. Training from 2009 vs 1999 makes no difference for Tier A, so older data doesn't hurt.
+  4. 2025 (the new style) is harder: 0.688 vs 0.761 for 2024 (Tier B). But the gain over the base rate is bigger in 2025 (+0.158 vs +0.091).
+  5. Calibration is good (ECE ≤ 0.03). Strong run predictions (P < 0.2) are overconfident.
+
+## Sprint 1 key findings (all from `reports/data_profile.md`)
 - Overall pass share 0.597. Season pass rate ranges 0.515 (2018) to 0.672 (2017).
 - Down/distance curves look very similar across head coaches, so situation explains a lot. Coaches shift the level of the curves.
 - Shotgun/no-huddle are effectively not recorded before about 2009 (coded 0, not null).

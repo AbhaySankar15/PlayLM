@@ -33,7 +33,10 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
   - Shotgun/no-huddle aren't recorded before about 2009.
 - **Decision:** treat the training window as an experiment parameter. Default: train on all seasons from 1999 with era/regime features. Tier B uses only 2009+ data, or masks alignment before 2009. Compare window choices in M2/M3 instead of guessing.
 
-## D5 · Split scheme · provisional (owner review), decided in M2 (see below)
+## D5 · Split scheme & test-set policy · 2026-12-15 · provisional (owner review)
+- **Split:** train 1999–2021, validation 2022–2023, test 2024–2025, all by whole seasons (`playlm.splits.DEFAULT_SPLIT`). 2026 (partial) is a future "live" holdout.
+- **Test policy:** all tuning and selection use validation only. Test is scored only by `--final` runs, which refit on train+validation. Test numbers are reported once per milestone and never used to choose models.
+- **Rationale:** 2024–25 spans a coaching change plus a sharp 2025 style shift, so the test is honest about regime change. Rolling-origin evaluation is a later robustness check.
 
 ## D6 · Run/pass label definition · 2026-12-15 · provisional (owner review)
 - Scrambles and sacks count as **pass**. Penalty no-plays with an identifiable call are **included**. Kneels, spikes, two-point tries, aborted snaps and fakes are not targets. Full definition: `docs/data_dictionary.md`.
@@ -46,3 +49,9 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 
 ## D8 · Generated reports instead of a notebook for Sprint 1 · 2026-12-15 · provisional
 - The data profile is a pipeline (`playlm.pipelines.data_report`) that writes `reports/data_profile.md` + figures, rather than the planned notebook. That keeps numbers reproducible and reviewable as diffs. Notebooks remain welcome for ad-hoc exploration.
+
+## D9 · Model interface & experiment tracking · 2026-12-15 · provisional
+- Every model implements `fit(X, y)` / `predict_proba(X) -> P(pass)` (`playlm.models.base.PassModel`). Models are built by name from `playlm.models.registry`.
+- Experiments are TOML configs in `experiments/configs/<milestone>/`. Results are JSON in `experiments/results/` (committed), with config, git commit (`-dirty` flag), events hash and metrics. Predictions go to `data/processed/predictions/` (not committed).
+- **Rationale:** plain files, zero extra dependencies, diffable. MLflow etc. would be overkill at this scale.
+- Multi-class targets (M5) will need the interface generalized.
