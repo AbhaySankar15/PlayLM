@@ -155,6 +155,12 @@ def main() -> None:
         "",
         "![situation](figures/s1_pass_rate_by_down_distance.png)",
         "",
+        "## Formation as a cue: pass rate by shotgun vs under center (2009+)",
+        "",
+        "Shotgun/no-huddle are unreliable before 2009 (see data dictionary).",
+        "",
+        md_table(profile.pass_rate_by_alignment(events)),
+        "",
     ]
     out = PROJECT_ROOT / "reports" / "data_profile.md"
     out.write_text("\n".join(lines))

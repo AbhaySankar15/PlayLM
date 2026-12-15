@@ -12,6 +12,7 @@ next-token prediction in language models: each play is a "token" in a game-long 
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
+make all           # everything below, end to end
 uv sync            # create .venv from uv.lock (Python 3.12)
 uv run pytest      # run tests
 uv run ruff check . && uv run ruff format --check .
@@ -32,6 +33,7 @@ Test seasons 2024–2025 (2,297 Seahawks run/pass calls). Models are trained onl
 - **Tier A** sees only information available before the snap: down, distance, field position, clock, score, pre-game line, and the plays already run in the game. It calls **70.4%** of plays correctly, against 59.5% for always guessing "pass".
 - **Tier B** also sees whether the offense lined up in shotgun or no-huddle. It reaches **73.3%**.
 - Probabilities are well calibrated. When the model says 70% pass, about 70% are passes.
+- Rolling-origin check (train on all earlier seasons, predict each season 2010–2025): boosting beats spline logistic regression in all 16 seasons. Formation cues fail badly in 2018, when Seattle ran from shotgun on 61% of its runs. See [reports/rolling_origin.md](reports/rolling_origin.md).
 - Full benchmarks: [M2](reports/benchmark_m2.md), [M3](reports/benchmark_m3.md). Data profile: [reports/data_profile.md](reports/data_profile.md).
 
 ## Project docs

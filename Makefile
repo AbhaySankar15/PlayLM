@@ -1,0 +1,40 @@
+# Reproduce everything from scratch: `make all` (downloads ~373 MB of nflverse data once).
+UV ?= uv
+PY = $(UV) run python -m
+
+.PHONY: all setup check data profile m2 m3 x1 reports rolling errors
+
+all: setup check data profile m2 m3 x1 reports rolling errors
+
+setup:
+	$(UV) sync
+
+check:
+	$(UV) run ruff check . && $(UV) run ruff format --check . && $(UV) run pytest -q
+
+data:
+	$(PY) playlm.pipelines.build_data
+
+profile:
+	$(PY) playlm.pipelines.data_report
+
+m2:
+	$(PY) playlm.pipelines.run_experiments experiments/configs/m2/*.toml --final
+
+m3:
+	$(PY) playlm.pipelines.run_experiments experiments/configs/m3/*.toml --final
+
+x1:
+	$(PY) playlm.pipelines.run_experiments experiments/configs/x1/*.toml --final
+
+reports:
+	$(PY) playlm.pipelines.benchmark_report --prefix m2 --highlight m2_logreg_spline_A m2_logreg_spline_B2009 m2_lookup_dd
+	$(PY) playlm.pipelines.benchmark_report --prefix m3 --highlight m3_gbm_B_full_mask1999 m3_gbm_A_full m3_logreg_spline_A_full --reference m3_gbm_A_full m3_gbm_B_full_mask1999
+	$(PY) playlm.pipelines.benchmark_report --prefix x1 --highlight x1_ngram_situation_drive_o3 x1_ngram_driveoutcome_o4 x1_ngram_game_o5 --reference x1_ngram_situation_o1 x1_ngram_drive_o7
+	$(PY) playlm.pipelines.m3_figures
+
+rolling:
+	$(PY) playlm.pipelines.rolling_origin
+
+errors:
+	$(PY) playlm.pipelines.error_analysis --model m3_gbm_B_full_mask1999

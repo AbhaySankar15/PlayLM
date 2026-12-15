@@ -75,3 +75,19 @@ def pass_rate_by_situation(events: pd.DataFrame, by: str = "coach") -> pd.DataFr
         .agg(pass_rate="mean", n="size")
         .reset_index()
     )
+
+
+def pass_rate_by_alignment(events: pd.DataFrame, first_season: int = 2009) -> pd.DataFrame:
+    """Pass rate under center vs shotgun per season, and share of runs from shotgun."""
+    t = targets(events)
+    t = t[t["season"] >= first_season]
+    is_pass = t["call"].eq("pass")
+    out = pd.DataFrame(
+        {
+            "pass_rate_under_center": is_pass[t["shotgun"] == 0].groupby(t["season"]).mean(),
+            "pass_rate_shotgun": is_pass[t["shotgun"] == 1].groupby(t["season"]).mean(),
+            "shotgun_share": t.groupby("season")["shotgun"].mean(),
+            "share_of_runs_from_shotgun": t[t["call"] == "run"].groupby("season")["shotgun"].mean(),
+        }
+    )
+    return out
