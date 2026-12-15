@@ -17,6 +17,29 @@ Sprints 1–3 (M1 data, M2 baselines, M3 boosting + features + ablations) **comp
 - Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
 - Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
 
+## Error analysis (best model `m3_gbm_B_full_mask1999`, see `reports/error_analysis.md`)
+- **Where the model adds value** beyond always picking each down-and-distance's majority call:
+  - 1st & 7–10: +13.9 pts (949 plays, 41% of test);
+  - 2nd & 3–6: +12.9 pts;
+  - leading by 9+: +18.9 pts.
+- **Where it adds little:** situations that are already obvious (3rd & 3+, 2nd & 11+, trailing by 9+). The game state already "decides" those.
+- **Most confident mistakes:** almost all are **shotgun runs on 3rd down** (draws). These are deliberate "surprise" calls, and they're what you'd expect a tendency model to miss.
+- **Regime shift is visible:** in 2025 weeks 1–4 the model over-predicted passing (mean prediction 0.557 vs actual 0.483). By week 5+ it is calibrated, via in-game and season-to-date context.
+  - Hardest single game: 2025 week 16 vs LA (accuracy 0.61, below its slice majority).
+
+## X1 pre-registered hypotheses (sequence baselines, written before test evaluation)
+Validation result: pure call-sequence n-grams barely beat the base rate (log loss 0.654 → 0.647). Outcome-aware tokens reach 0.606. Situation-conditioned n-grams reach 0.583, and outcome tokens add nothing on top of situation.
+- **H4:** on test, the best pure call-token n-gram has pseudo-R² < 0.03.
+- **H5:** outcome-aware tokens beat call-only tokens on test, with a CI excluding 0.
+- **H6:** situation + sequence n-gram vs the situation-only lookup improves log loss by < 0.01.
+
+Outcomes (test 2024–25, `reports/benchmark_x1.md`):
+- **H4 confirmed:** pseudo-R² 0.023 for the drive-scoped order-7 n-gram and 0.018 for the game-scoped one.
+- **H5 confirmed:** −0.0225 log loss, CI [−0.034, −0.012].
+- **H6 confirmed:** −0.0065, CI [−0.012, −0.001].
+
+**Lesson for M4:** the next call depends on the game *state*, and the state comes from earlier *outcomes*, not earlier calls. A sequence model given only call tokens will be weak. Tokens must carry outcome/state, or the state must be supplied alongside them.
+
 ## Sprint 3 results (M3), see `reports/benchmark_m3.md` and figures `m3_model_ladder.png`, `m3_ablation.png`
 - New code:
   - `playlm.features.engineered`: 6 feature groups. Cross-game tendencies are computed from earlier games only. Leakage tests cover both within-game and cross-game isolation, and a deliberately planted leak was confirmed to fail them.

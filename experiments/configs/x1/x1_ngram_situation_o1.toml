@@ -1,0 +1,6 @@
+name = "x1_ngram_situation_o1"
+model = "ngram"
+[params]
+order = 1
+m = 50.0
+situation = true

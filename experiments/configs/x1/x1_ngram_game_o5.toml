@@ -1,0 +1,6 @@
+name = "x1_ngram_game_o5"
+model = "ngram"
+[params]
+order = 5
+m = 10.0
+scope = "game"

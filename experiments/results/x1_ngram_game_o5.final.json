@@ -1,0 +1,202 @@
+{
+  "config": {
+    "name": "x1_ngram_game_o5",
+    "model": "ngram",
+    "tier": "A",
+    "train_first_season": 1999,
+    "seed": 0,
+    "params": {
+      "order": 5,
+      "m": 10.0,
+      "scope": "game"
+    },
+    "features": null,
+    "drop_features": [],
+    "mask_alignment_before": null,
+    "feature_list": [
+      "down",
+      "ydstogo",
+      "yardline_100",
+      "goal_to_go",
+      "qtr",
+      "half_seconds_remaining",
+      "game_seconds_remaining",
+      "score_differential",
+      "posteam_timeouts_remaining",
+      "defteam_timeouts_remaining",
+      "is_home",
+      "is_postseason",
+      "sea_spread",
+      "total_line",
+      "prev_call_pass",
+      "prev_call_run",
+      "prev_call_none",
+      "prev_yards",
+      "prev_first_down",
+      "prev_same_drive",
+      "game_pass_rate_so_far",
+      "game_plays_so_far",
+      "drive_plays_so_far"
+    ]
+  },
+  "split": {
+    "train": [
+      1999,
+      2021
+    ],
+    "val": [
+      2022,
+      2023
+    ],
+    "test": [
+      2024,
+      2025
+    ]
+  },
+  "git_commit": "b5015eb",
+  "events_sha": "3f06a0ebb4a76059",
+  "run_at": "2026-12-15T09:14:25+00:00",
+  "n_train": 25343,
+  "val": {
+    "n": 2169,
+    "pass_rate": 0.6496081143384048,
+    "accuracy": 0.6459197786998617,
+    "log_loss": 0.6510184529230213,
+    "pseudo_r2": -0.0051406760200658486,
+    "brier": 0.22920956037416834,
+    "auc": 0.5425278286205222,
+    "ece": 0.045055242142911935,
+    "per_class": {
+      "run": {
+        "precision": 0.42592592592592593,
+        "recall": 0.030263157894736843,
+        "f1": 0.056511056511056514,
+        "support": 760
+      },
+      "pass": {
+        "precision": 0.6515366430260048,
+        "recall": 0.9779985805535841,
+        "f1": 0.7820658342792282,
+        "support": 1409
+      }
+    }
+  },
+  "test": {
+    "n": 2297,
+    "pass_rate": 0.5951240748802786,
+    "accuracy": 0.6112320417936439,
+    "log_loss": 0.662859615602299,
+    "pseudo_r2": 0.017897321974803315,
+    "brier": 0.23507613137103686,
+    "auc": 0.5817039117131149,
+    "ece": 0.010168717337634636,
+    "per_class": {
+      "run": {
+        "precision": 0.6504065040650406,
+        "recall": 0.08602150537634409,
+        "f1": 0.15194681861348527,
+        "support": 930
+      },
+      "pass": {
+        "precision": 0.609015639374425,
+        "recall": 0.9685442574981712,
+        "f1": 0.7478113527252188,
+        "support": 1367
+      }
+    }
+  },
+  "test_by_season": {
+    "2024": {
+      "n": 1072,
+      "pass_rate": 0.6697761194029851,
+      "accuracy": 0.6735074626865671,
+      "log_loss": 0.6292035160783014,
+      "pseudo_r2": 0.008092787612279495,
+      "brier": 0.2190151365966331,
+      "auc": 0.5887607604299451,
+      "ece": 0.05967404621270223,
+      "per_class": {
+        "run": {
+          "precision": 0.5476190476190477,
+          "recall": 0.06497175141242938,
+          "f1": 0.11616161616161616,
+          "support": 354
+        },
+        "pass": {
+          "precision": 0.6786407766990291,
+          "recall": 0.9735376044568245,
+          "f1": 0.799771167048055,
+          "support": 718
+        }
+      }
+    },
+    "2025": {
+      "n": 1225,
+      "pass_rate": 0.529795918367347,
+      "accuracy": 0.556734693877551,
+      "log_loss": 0.6923121369816667,
+      "pseudo_r2": -0.0013619358703287343,
+      "brier": 0.24913114067565786,
+      "auc": 0.5585609805683958,
+      "ece": 0.06032640634298539,
+      "per_class": {
+        "run": {
+          "precision": 0.7037037037037037,
+          "recall": 0.09895833333333333,
+          "f1": 0.1735159817351598,
+          "support": 576
+        },
+        "pass": {
+          "precision": 0.5463286713286714,
+          "recall": 0.963020030816641,
+          "f1": 0.6971556051310652,
+          "support": 649
+        }
+      }
+    }
+  },
+  "test_reliability": [
+    {
+      "bin": 2,
+      "n": 3,
+      "mean_pred": 0.27541691133804574,
+      "frac_pass": 0.0
+    },
+    {
+      "bin": 3,
+      "n": 97,
+      "mean_pred": 0.38686567430400093,
+      "frac_pass": 0.31958762886597936
+    },
+    {
+      "bin": 4,
+      "n": 23,
+      "mean_pred": 0.4575498930788536,
+      "frac_pass": 0.5217391304347826
+    },
+    {
+      "bin": 5,
+      "n": 992,
+      "mean_pred": 0.562938747315185,
+      "frac_pass": 0.5665322580645161
+    },
+    {
+      "bin": 6,
+      "n": 1156,
+      "mean_pred": 0.6485422482152708,
+      "frac_pass": 0.6410034602076125
+    },
+    {
+      "bin": 7,
+      "n": 17,
+      "mean_pred": 0.727503725203449,
+      "frac_pass": 0.8235294117647058
+    },
+    {
+      "bin": 8,
+      "n": 9,
+      "mean_pred": 0.8463257613474693,
+      "frac_pass": 0.7777777777777778
+    }
+  ]
+}

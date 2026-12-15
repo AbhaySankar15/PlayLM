@@ -1,0 +1,7 @@
+name = "x1_ngram_situation_drive_o3"
+model = "ngram"
+[params]
+order = 3
+m = 50.0
+scope = "drive"
+situation = true
