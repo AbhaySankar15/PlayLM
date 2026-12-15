@@ -60,3 +60,19 @@ def test_lookup_smoothing_shrinks_rare_cells_to_prior():
     m = SituationLookup(m=20).fit(X, y)
     p_rare = m.predict_proba(X.iloc[[-1]])[0]
     assert m.prior_ < p_rare < 1.0
+
+
+def test_paired_bootstrap_detects_better_model_and_ci_contains_estimate():
+    from playlm.evaluation.significance import paired_bootstrap
+
+    rng = np.random.default_rng(0)
+    n = 4000
+    y = (rng.random(n) < 0.6).astype(int)
+    good = np.clip(np.where(y == 1, 0.7, 0.4) + rng.normal(0, 0.05, n), 0.01, 0.99)
+    bad = np.full(n, 0.6)
+    groups = np.repeat(np.arange(100), n // 100)
+    r = paired_bootstrap(y, good, bad, groups, n_boot=500)
+    lo, hi = r["log_loss_diff_ci"]
+    assert hi < 0 and lo <= r["log_loss_diff"] <= hi and r["p_a_not_better"] < 0.01
+    same = paired_bootstrap(y, bad, bad, groups, n_boot=200)
+    assert same["log_loss_diff"] == 0

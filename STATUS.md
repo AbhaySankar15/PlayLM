@@ -17,6 +17,11 @@ Sprint 1 (M1) and Sprint 2 (M2 end-to-end run/pass) **complete**. Next: Sprint 3
 - Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
 - Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
 
+## M3 pre-registered hypotheses (written 2026-12-15, before any M3 test-set evaluation)
+- **H1:** cross-game tendency features help more on 2025, the style-shift season, than on 2024. Check: test log loss of `m3abl_A_full_minus_tendency` minus `m3_gbm_A_full`, per season.
+- **H2:** gradient boosting beats spline logistic regression on test for both tiers, by more than the game-bootstrap 95% CI.
+- **H3:** the engineered features (A_full vs A) give little or no test gain for boosting. Validation shows a 0.000 difference.
+
 ## Sprint 2 results (M2), see `reports/benchmark_m2.md`
 - Leakage-safe features (`playlm.features.build`):
   - **Tier A:** situation + pre-game context + previous-play history.

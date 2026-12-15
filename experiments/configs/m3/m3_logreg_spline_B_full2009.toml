@@ -1,0 +1,8 @@
+name = "m3_logreg_spline_B_full2009"
+model = "logistic"
+tier = "B_full"
+train_first_season = 2009
+
+[params]
+alpha = 0.1
+splines = true

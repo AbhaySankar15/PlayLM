@@ -1,0 +1,114 @@
+{
+  "config": {
+    "name": "m3_logreg_spline_B_full2009",
+    "model": "logistic",
+    "tier": "B_full",
+    "train_first_season": 2009,
+    "seed": 0,
+    "params": {
+      "alpha": 0.1,
+      "splines": true
+    },
+    "features": null,
+    "drop_features": [],
+    "feature_list": [
+      "down",
+      "ydstogo",
+      "yardline_100",
+      "goal_to_go",
+      "qtr",
+      "half_seconds_remaining",
+      "game_seconds_remaining",
+      "score_differential",
+      "posteam_timeouts_remaining",
+      "defteam_timeouts_remaining",
+      "is_home",
+      "is_postseason",
+      "sea_spread",
+      "total_line",
+      "prev_call_pass",
+      "prev_call_run",
+      "prev_call_none",
+      "prev_yards",
+      "prev_first_down",
+      "prev_same_drive",
+      "game_pass_rate_so_far",
+      "game_plays_so_far",
+      "drive_plays_so_far",
+      "shotgun",
+      "no_huddle",
+      "prev2_call_pass",
+      "prev2_call_run",
+      "prev3_call_pass",
+      "prev3_call_run",
+      "pass_streak",
+      "run_streak",
+      "prev_success",
+      "prev_sack",
+      "prev_penalty",
+      "prev_is_no_play",
+      "game_run_n",
+      "game_run_success_rate",
+      "game_run_ypp",
+      "game_pass_n",
+      "game_pass_success_rate",
+      "game_pass_ypp",
+      "drive_start_yardline",
+      "drive_yards_so_far",
+      "two_minute",
+      "four_minute_lead",
+      "trailing_two_scores",
+      "leading_two_scores",
+      "score_time_ratio",
+      "std_pass_rate",
+      "std_neutral_pass_rate",
+      "games_played_season",
+      "last8_pass_rate",
+      "last8_neutral_pass_rate",
+      "prev_season_pass_rate",
+      "prev_season_neutral_pass_rate"
+    ]
+  },
+  "split": {
+    "train": [
+      1999,
+      2021
+    ],
+    "val": [
+      2022,
+      2023
+    ],
+    "test": [
+      2024,
+      2025
+    ]
+  },
+  "git_commit": "8ef050a-dirty",
+  "events_sha": "3f06a0ebb4a76059",
+  "run_at": "2026-12-15T09:08:56+00:00",
+  "n_train": 14432,
+  "val": {
+    "n": 2169,
+    "pass_rate": 0.6496081143384048,
+    "accuracy": 0.7339787920700783,
+    "log_loss": 0.5295027492952653,
+    "pseudo_r2": 0.18247363190478016,
+    "brier": 0.17704231194136666,
+    "auc": 0.7803369317545105,
+    "ece": 0.019492144826391687,
+    "per_class": {
+      "run": {
+        "precision": 0.6654611211573237,
+        "recall": 0.4842105263157895,
+        "f1": 0.5605483625285606,
+        "support": 760
+      },
+      "pass": {
+        "precision": 0.7574257425742574,
+        "recall": 0.8687012065294535,
+        "f1": 0.8092561983471075,
+        "support": 1409
+      }
+    }
+  }
+}
