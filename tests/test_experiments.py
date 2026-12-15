@@ -38,3 +38,12 @@ def test_window_and_feature_overrides():
     split = SeasonSplit(train=(2018, 2020), val=(2021, 2021), test=(2022, 2022))
     r = run_experiment(cfg, split=split, data=_feature_table(), save=False)
     assert r["n_train"] < 2000  # 2018 excluded by the training window
+
+
+def test_alignment_masking_only_touches_early_seasons():
+    split = SeasonSplit(train=(2018, 2020), val=(2021, 2021), test=(2022, 2022))
+    data = _feature_table()
+    cfg = ExperimentConfig(name="t", model="boosting", tier="B", mask_alignment_before=2020)
+    r = run_experiment(cfg, split=split, data=data, save=False)
+    assert r["val"]["n"] == (data["season"] == 2021).sum()
+    assert data["shotgun"].notna().all()  # caller's frame is not mutated
