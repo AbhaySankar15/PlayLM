@@ -1,26 +1,34 @@
 # STATUS.md — Current State
 
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-15 (overnight autonomous session)_
+
+## Mode
+The owner authorized an overnight autonomous run through **M3**, then lower-risk extras:
+n-gram/Markov sequence baselines, error analysis, figures and an M4 design doc. No torch.
+Major decisions are made **provisionally** and flagged in DECISIONS.md for owner review.
 
 ## Current phase
-M0 Foundations **complete**. Sprint 1 (M1 data discovery) is proposed in ROADMAP.md and
-**awaits the owner's approval**.
+Sprint 1 (M1 data discovery) **complete**. Next: Sprint 2 (M2 minimal end-to-end run/pass).
 
-## Done
-- Environment surveyed: Apple M3, 16 GB RAM, macOS 27; uv 0.13.15 installed; project env on Python 3.12.
-- Package skeleton (`src/playlm/{data,features,models,evaluation,viz,pipelines}`), smoke test, ruff, pytest.
-- Docs: CLAUDE, PROJECT, ROADMAP, STATUS, DECISIONS, README.
-- Installed deps are deliberately minimal: pandas, pyarrow, scikit-learn, matplotlib (+ dev: pytest, ruff, ipykernel). No torch and no NFL data client yet.
+## Sprint 1 results
+- `playlm.data.acquire`: idempotent, atomic, provenance-tracked download of nflverse PBP 1999–2026 (373 MB raw).
+- `playlm.data.plays`: SEA events table, 31,247 events / **30,626 run/pass targets**, ordered within games, label per D6.
+  - Leakage-relevant columns are grouped explicitly (presnap / alignment / outcome / banned).
+- Generated profile `reports/data_profile.md` + 3 figures. Definitions and data issues in `docs/data_dictionary.md`.
+- Tests: 13 passing (synthetic fixtures, no network). Rebuilding from cached raw data gives an identical table.
 
-## Open questions
-- nflverse client: `nflreadpy` vs `nfl_data_py` (verify in Sprint 1).
-- D3 prediction-time contract: should shotgun/no-huddle/personnel be features, or an ablation tier?
-- D4 historical window (1999+, 2010+, or recent eras): decide from M1 evidence.
-- D5 split scheme, e.g. test = 2024–25 (Macdonald era) to probe regime shift.
-- License (MIT proposed) and GitHub remote: not created yet; `gh` CLI isn't installed.
+## Key findings (all from `reports/data_profile.md`)
+- Overall pass share 0.597. Season pass rate ranges 0.515 (2018) to 0.672 (2017).
+- Down/distance curves look very similar across head coaches, so situation explains a lot. Coaches shift the level of the curves.
+- Shotgun/no-huddle are effectively not recorded before about 2009 (coded 0, not null).
+- 2024 → 2025 sharp style change under the same head coach: pass 0.670 → 0.530, shotgun 0.78 → 0.47.
+- Pass location/depth are absent before 2006.
+- Participation (formation/personnel; 2016–2025) and FTN (play-action/screen/RPO; 2022–2026) are available for M5.
+
+## Open questions for the owner
+- Review the provisional decisions: D4 (window), D5 (splits), D6 (label), D7 (stack), D8 (reports vs notebook).
+- Should a curated offensive-coordinator table be added? It's not in nflverse and needs cited sources.
+- GitHub remote: create when ready. Needs `gh` or a manual setup with your login.
 
 ## Blockers
 None.
-
-## Next step
-Discuss and approve Sprint 1 scope.

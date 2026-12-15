@@ -16,13 +16,33 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 - **Decision:** `src/playlm` package (data, features, models, evaluation, viz, pipelines); tests in `tests/`; notebooks are exploration only; gitignored `data/{raw,interim,processed}` rebuilt by pipelines.
 - **Rationale:** separates tested library code from exploration; the src layout prevents accidental imports from the working directory.
 
-## D2 · Primary data source · 2026-12-15 · proposed
-- **Proposal:** nflverse play-by-play (nflfastR lineage, 1999–present, public). Supplements to evaluate later, not adopt yet: FTN charting (2022+), participation/personnel (partial years), tracking (very limited; likely low value).
-- **Open:** which Python client (`nflreadpy` vs `nfl_data_py`); verify in Sprint 1.
+## D2 · Primary data source & client · 2026-12-15 · accepted (provisional on client)
+- **Decision:** nflverse play-by-play via `nflreadpy` (0.1.5), the current official nflverse Python client. `nfl_data_py` is the older client, being superseded.
+- **Storage:** full-league seasons as raw parquet + provenance JSON (sha256, version, timestamp). 28 seasons = 373 MB.
+- **Supplements:** participation (2016–2025: formation, personnel) and FTN (2022–2026: play-action, screen, RPO) are confirmed available. Adopt in M5 after review.
 
-## D3 · Prediction-time contract · proposed (draft in PROJECT.md)
-- **Key issue:** pre-snap alignment features (shotgun, no-huddle, personnel) are observable but partly the offense's own choice. Proposal: Tier A = situation only; Tier B = A + alignment, reported separately.
-- **Firm:** `xpass` / `pass_oe` are banned (league-trained models that include future seasons).
+## D3 · Prediction-time contract · 2026-12-15 · accepted (owner, before Sprint 1)
+- **Tier A (headline):** game state + pre-game context + history of *previous* plays only.
+- **Tier B (ablation):** Tier A + observable alignment (`shotgun`, `no_huddle`; later formation/personnel).
+- **Banned:** see `BANNED_COLUMNS` in `src/playlm/data/plays.py` (final scores, future-of-drive, `xpass`/`pass_oe`, EP/WP-derived values).
 
-## D4 · Historical window · open (decide from M1 evidence)
-## D5 · Split scheme · open (decide in M2)
+## D4 · Historical window · provisional (owner review)
+- **Evidence (Sprint 1):**
+  - The down/distance pass-rate curves look very similar across Holmgren, Carroll and Macdonald.
+  - Season-level pass rate moves within 0.51–0.67 and does not trend.
+  - Shotgun/no-huddle aren't recorded before about 2009.
+- **Decision:** treat the training window as an experiment parameter. Default: train on all seasons from 1999 with era/regime features. Tier B uses only 2009+ data, or masks alignment before 2009. Compare window choices in M2/M3 instead of guessing.
+
+## D5 · Split scheme · provisional (owner review), decided in M2 (see below)
+
+## D6 · Run/pass label definition · 2026-12-15 · provisional (owner review)
+- Scrambles and sacks count as **pass**. Penalty no-plays with an identifiable call are **included**. Kneels, spikes, two-point tries, aborted snaps and fakes are not targets. Full definition: `docs/data_dictionary.md`.
+- **Rationale:** we predict the *call*, not the outcome. A scramble is a called pass. Penalty plays still reveal the call and add ~4% more data.
+- **Alternative to revisit:** exclude scrambles (some designed QB runs are mislabeled as scrambles).
+
+## D7 · Dataframe stack · 2026-12-15 · provisional
+- polars for ingestion and the events build (nflreadpy returns polars; lazy scans are fast). pandas for analysis and modeling (scikit-learn friendly, familiar).
+- Revisit if the conversion friction grows.
+
+## D8 · Generated reports instead of a notebook for Sprint 1 · 2026-12-15 · provisional
+- The data profile is a pipeline (`playlm.pipelines.data_report`) that writes `reports/data_profile.md` + figures, rather than the planned notebook. That keeps numbers reproducible and reviewable as diffs. Notebooks remain welcome for ad-hoc exploration.
