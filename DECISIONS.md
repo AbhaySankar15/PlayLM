@@ -81,3 +81,9 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 - **Context:** current game first. Previous-games context stays a pre-registered experiment; the owner doubts it helps across regime changes, so it is tested, not assumed.
 - **League-wide pretraining:** deferred. Seahawks-only for now.
 - **PyTorch:** approved (owner). CPU by default for deterministic reported runs; MPS optional for speed.
+
+## D15 · Regime table & regime-aware evaluation · 2026-12-15 · accepted (owner direction)
+- **Regime table:** `src/playlm/data/regimes.py` maps each season to (head coach, OC). nflverse has no OC field. 2010-2026 were checked against news reporting: Fleury replaced Kubiak on 2026-02-19. The 1999-2009 entries are unverified and only affect old-season weights.
+- **Adaptation methods:** (1) sample weights `0.5^(age/half_life) × same_hc × same_regime`; (2) a 1-parameter in-season log-odds offset, fitted on this season's earlier games with a shrinkage prior.
+- **Protocol:** walk-forward (re-train before every game). Settings are chosen on selection seasons 2010, 2011, 2018 and 2021 (new-OC first years) plus 2022-23. They are then scored once on 2024-25 and on the live 2026 season.
+- **Caveat:** the GBM hyperparameters came from the M3 search, which trained on 1999-2021, so the selection seasons are not perfectly clean. The weights and offset are chosen on them only.

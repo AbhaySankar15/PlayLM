@@ -1,6 +1,6 @@
 # STATUS.md — Current State
 
-_Last updated: 2026-12-15, end of overnight autonomous session. Reproduce everything: `make all`._
+_Last updated: 2026-12-15 (Sprint 4 started). Reproduce everything: `make all`._
 
 ## Where we are
 M0–M3 are **complete**, plus the agreed extras:
@@ -64,6 +64,15 @@ All numbers below come from generated reports, regenerated after the audit fix (
   - H4 (pure call n-gram pseudo-R² < 0.03): **confirmed**.
   - H5 (outcome tokens > call tokens): **confirmed**.
   - H6 (sequence adds < 0.01 to situation): **confirmed**.
+
+## Sprint 4 (in progress): regime adaptation, then sequence models
+Owner additions (2026-12-15): recency weighting by season, regime-aware training (same head coach + OC), and using earlier games of the current season to predict the next game. 2026 has a new OC (Brian Fleury, same HC Macdonald).
+
+**Pre-registered hypotheses (written before any 2024-26 walk-forward result was computed):**
+- **H11 (in-season re-training):** re-training before every game beats the no-update model on 2024-25 log loss. The gain is small (< 0.01) and concentrated in 2025 weeks 5+.
+- **H12 (recency/regime weights):** the weights chosen on selection seasons improve on plain re-training in the new-OC seasons 2025 and 2026.
+- **H13 (in-season offset):** the offset reduces the early-2025 over-prediction of passing. For weeks 1-4, |mean predicted − actual pass rate| is smaller than for the no-update model.
+- **H14 (live 2026):** the best adaptive variant beats the no-update model on 2026. The gain is smaller than in 2025, because Fleury reportedly kept much of Kubiak's scheme and 2025 is already recent data.
 
 ## Built so far (code map)
 - **Data:**
