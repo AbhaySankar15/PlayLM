@@ -1,0 +1,86 @@
+{
+  "git_commit": "fa6966a",
+  "arch_search": {
+    "gru": 0.5239333079647357,
+    "transformer": 0.5497429180503046
+  },
+  "chosen_arch": "gru",
+  "runs": {
+    "gru_raw_A": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "raw_A",
+      "epochs": 16,
+      "val_ll_mean": 0.527421288705244,
+      "val_ll_sd": 0.00232378829220117
+    },
+    "transformer_raw_A": {
+      "hp": {
+        "arch": "transformer",
+        "d_model": 32,
+        "layers": 2,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8,
+        "heads": 4
+      },
+      "variant": "raw_A",
+      "epochs": 17,
+      "val_ll_mean": 0.5522418061680582,
+      "val_ll_sd": 0.0013952642566329265
+    },
+    "gru_full_A": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "full_A",
+      "epochs": 14,
+      "val_ll_mean": 0.5314108393547806,
+      "val_ll_sd": 0.0026990191534886753
+    },
+    "gru_token_A": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "token_A",
+      "epochs": 16,
+      "val_ll_mean": 0.5329113554851558,
+      "val_ll_sd": 0.004298952856809105
+    },
+    "gru_raw_B": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "raw_B",
+      "epochs": 13,
+      "val_ll_mean": 0.5110694404621717,
+      "val_ll_sd": 0.004341972155906418
+    }
+  }
+}

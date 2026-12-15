@@ -1,0 +1,27 @@
+{
+  "git_commit": "fa6966a",
+  "model": "gru_raw_A",
+  "rows": [
+    {
+      "train_from": 2015,
+      "n_train": 7734,
+      "seq_val_ll": 0.5511107452029033,
+      "seq_best_epoch": 22,
+      "gbm_val_ll": 0.5369566198682654
+    },
+    {
+      "train_from": 2009,
+      "n_train": 14432,
+      "seq_val_ll": 0.5384995028133422,
+      "seq_best_epoch": 14,
+      "gbm_val_ll": 0.5203180846076432
+    },
+    {
+      "train_from": 1999,
+      "n_train": 25343,
+      "seq_val_ll": 0.5269693009409756,
+      "seq_best_epoch": 16,
+      "gbm_val_ll": 0.5167781103327006
+    }
+  ]
+}

@@ -2,9 +2,9 @@
 UV ?= uv
 PY = $(UV) run python -m
 
-.PHONY: all setup check data profile m2 m3 x1 reports rolling errors
+.PHONY: all setup check data profile m2 m3 x1 reports rolling errors m4 regime
 
-all: setup check data profile m2 m3 x1 reports rolling errors
+all: setup check data profile m2 m3 x1 reports rolling errors m4 regime
 
 setup:
 	$(UV) sync
@@ -38,3 +38,10 @@ rolling:
 
 errors:
 	$(PY) playlm.pipelines.error_analysis --model m3_gbm_B_full_mask1999
+
+m4:  # needs m3 test predictions for the comparison
+	for st in tune variants curve final; do $(PY) playlm.pipelines.m4_sequence --stage $$st || exit 1; done
+
+regime:
+	$(PY) playlm.pipelines.regime_adaptation --stage select
+	$(PY) playlm.pipelines.regime_adaptation --stage final

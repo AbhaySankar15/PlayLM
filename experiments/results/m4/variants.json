@@ -1,0 +1,101 @@
+{
+  "git_commit": "d2c4d2f",
+  "arch_search": {
+    "gru": 0.5239333079647357,
+    "transformer": 0.5284547116724402
+  },
+  "chosen_arch": "gru",
+  "runs": {
+    "gru_raw_A": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "raw_A",
+      "epochs": 16,
+      "val_ll_mean": 0.527421288705244,
+      "val_ll_sd": 0.00232378829220117
+    },
+    "transformer_raw_A": {
+      "hp": {
+        "arch": "transformer",
+        "d_model": 48,
+        "layers": 3,
+        "dropout": 0.2,
+        "lr": 0.004,
+        "weight_decay": 0.1,
+        "batch_games": 8,
+        "heads": 2
+      },
+      "variant": "raw_A",
+      "epochs": 23,
+      "val_ll_mean": 0.5325029839247787,
+      "val_ll_sd": 0.002693970216151574
+    },
+    "gru_full_A": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "full_A",
+      "epochs": 14,
+      "val_ll_mean": 0.5314108393547806,
+      "val_ll_sd": 0.0026990191534886753
+    },
+    "gru_token_A": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "token_A",
+      "epochs": 16,
+      "val_ll_mean": 0.5329113554851558,
+      "val_ll_sd": 0.004298952856809105
+    },
+    "gru_raw_B": {
+      "hp": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "raw_B",
+      "epochs": 13,
+      "val_ll_mean": 0.5110694404621717,
+      "val_ll_sd": 0.004341972155906418
+    },
+    "mlp_raw_A": {
+      "hp": {
+        "arch": "mlp",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8
+      },
+      "variant": "raw_A",
+      "epochs": 36,
+      "val_ll_mean": 0.5258059638194647,
+      "val_ll_sd": 0.0010975145678039939
+    }
+  }
+}
