@@ -10,8 +10,9 @@ The framing mirrors next-token prediction: a game is a sequence of plays, and we
 the next one.
 
 ## Scope
-- **Seahawks offense only.** No league-wide prediction. League data may be used only as
-  context (e.g. opponent stats), and only after an explicit decision.
+- **Seahawks offense first.** League data is used as a comparison group (D17, Sprint 5):
+  the same pipeline run per team to put Seattle's results in context. League-wide prediction
+  products remain out of scope; other league uses need an explicit decision.
 - Use as much historical Seahawks data as is useful (nflverse play-by-play covers 1999+).
 - Model regime changes: head coaches, offensive coordinators, QBs and philosophy.
 - Benchmark ladder: statistical baselines → classical ML → neural nets → LSTM/GRU → small transformer.

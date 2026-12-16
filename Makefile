@@ -2,9 +2,9 @@
 UV ?= uv
 PY = $(UV) run python -m
 
-.PHONY: all setup check data profile m2 m3 x1 reports rolling errors m4 regime showcase
+.PHONY: all setup check data profile m2 m3 x1 reports rolling errors m4 regime showcase league
 
-all: setup check data profile m2 m3 x1 reports rolling errors m4 regime showcase
+all: setup check data profile m2 m3 x1 reports rolling errors m4 regime league showcase
 
 setup:
 	$(UV) sync
@@ -48,3 +48,7 @@ regime:
 
 showcase:  # needs regime predictions
 	$(PY) playlm.pipelines.showcase_figures
+
+league:  # Sprint 5; the play-caller predict stage takes ~3 h (resumable)
+	$(PY) playlm.pipelines.seattle_context
+	for st in predict pooled report; do $(PY) playlm.pipelines.playcaller_study --stage $$st || exit 1; done

@@ -1,9 +1,11 @@
 # STATUS.md — Current State
 
-_Last updated: 2026-12-15 (end of Sprint 4). Reproduce everything: `make all`._
+_Last updated: 2026-12-15 (end of Sprint 5). Reproduce everything: `make all`._
 
 ## Where we are
-M0–M4 are **complete**. Sprint 4 delivered both parts:
+M0–M4 and **Sprint 5 (Seattle in league context)** are complete. Sprint 5: a league-wide feature table (all 32 offenses), a hand-built sourced play-caller table 2018–26, Seattle's 2026 1st-down shift vs the league (H18/H19), and the new-play-caller study (H15–H17). Public: repo on GitHub, first X post (Seattle 1st-down finding).
+
+Sprint 4 delivered:
 - **Owner-requested regime adaptation:** weekly re-training, recency/regime weights, an in-season offset, and a curated head-coach/OC table.
 - **Neural sequence models:** GRU, causal transformer and a no-sequence MLP reference.
 
@@ -15,6 +17,7 @@ All numbers below come from generated reports:
 - `reports/rolling_origin.md`
 - `reports/error_analysis.md`
 - `reports/regime_adaptation.md`
+- `reports/seattle_2026_context.md`, `reports/new_playcaller.md` (Sprint 5)
 
 ## Headline results (test = 2024–2025 seasons, 2,297 SEA run/pass calls; train ≤ 2023)
 | Model | Accuracy | Log loss | AUC |
@@ -84,6 +87,10 @@ All numbers below come from generated reports:
     - The football reading: situational logic is shared across eras, while each regime shifts the level a little.
 14. **In 2026 the model still over-predicts passing.** Static 0.584 predicted vs 0.537 actual; weekly re-trained + weighted 0.569. Fleury's offense runs more than history implies, continuing 2025. A one-number in-season shift ("offset") reduced bias but did not improve log loss; once "no offset" was added to the grid, Tier A selection chose it (tau 0), Tier B kept tau 0.1.
 
+15. **Seattle 2026 runs far more on 1st down than its history predicts, and that is unusual league-wide.** Own-history model: expected 49.5% pass, actual 39.2%, gap −10.3 pts [−15.8, −4.7], 3rd of 32. The league drifts only ~−2 pts a year. Found by exploration first, then tested (H18/H19).
+16. **Team identity adds little to run/pass prediction, and a new play-caller doesn't measurably erase it.** A pooled league model with each team's tendency features beats the situation-only model by only 0.003 log loss (2024–25, CI excludes 0). New play-caller or new head-coach teams show no significant loss of that edge in weeks 1–4 (CIs about ±0.002). Weak evidence of a late-season effect (weeks 9+ gap +0.0013, CI just above 0) was not pre-registered. All effects are below the project's 0.005 "claimable" threshold, so the honest reading is a null: situation dominates, and a team's run/pass habits are mostly the league's habits.
+17. **A one-team model is data-starved.** Trained on one team's plays alone (~40x less data), it is worse than the pooled league model for most teams (+0.004). Pool data, then add team features.
+
 ## Pre-registered hypotheses (written before each test evaluation) and outcomes
 - **M3**
   - H1 (tendency features help more in 2025): **rejected**.
@@ -105,7 +112,14 @@ All numbers below come from generated reports:
   - H13 (offset reduces early-2025 over-prediction vs no-update): **confirmed as worded**. Bias fell from 0.036 to 0.022 (A) and from 0.081 to 0.041 (B), but most of that came from re-training and the weights, and log loss did not improve. Process flaw (fixed): the selection grid had no "no offset" option. Re-run with tau 0 in the grid: Tier A picks tau 0 (0.5356 vs 0.5361 for 0.1), Tier B keeps 0.1.
   - H14 (adaptive beats static on 2026, smaller gain than 2025): **first part confirmed for Tier A** (−0.014, CI excludes 0), n.s. for Tier B (−0.006). **Second part rejected:** the 2026 gain was larger than 2025's.
 
-## Sprint 4 (in progress): regime adaptation, then sequence models
+- **Sprint 5 league context** (`reports/seattle_2026_context.md`, `reports/new_playcaller.md`; primary measure per D19, see the D19 implementation note)
+  - H15 (new head coach harder to predict in weeks 1–4): **rejected** (+0.0006 [−0.0014, +0.0025]). Play-caller version also rejected (−0.0003 [−0.0020, +0.0013]). On the secondary one-team measure the head-coach version is borderline (+0.0048 [+0.0001, +0.0093]; rejected with a team-season bootstrap).
+  - H16 (gap halves by weeks 9+): **rejected**. There was no early gap to shrink.
+  - H17 (team history improves league log loss, 2024–25): **confirmed**, −0.0032 [−0.0040, −0.0024], small.
+  - H18 (Seattle 2026 in the most run-leaning quarter on 1st down): **confirmed**, rank 3/32.
+  - H19 (league 1st-down gap within ±2 pts): **confirmed** (2026 −1.7).
+
+## Sprint 4 (done): regime adaptation, then sequence models
 Owner additions (2026-12-15): recency weighting by season, regime-aware training (same head coach + OC), and using earlier games of the current season to predict the next game. 2026 has a new OC (Brian Fleury, same HC Macdonald).
 
 **Pre-registered hypotheses (written before any 2024-26 walk-forward result was computed):**
@@ -132,8 +146,9 @@ Owner additions (2026-12-15): recency weighting by season, regime-aware training
 - **Evaluation:**
   - `playlm.evaluation.metrics` and `.significance` (game-clustered bootstrap);
   - `playlm.experiments`: TOML configs → JSON results with provenance.
-- **Pipelines** (`playlm.pipelines.*`): build_data, data_report, run_experiments, benchmark_report, m3_figures, error_analysis, rolling_origin.
-- **Tests:** 44 passing, including leakage-by-mutation tests whose sensitivity was verified with a planted leak. An independent audit rebuilt features from truncated data for 60 random plays and found 0 mismatches.
+- **League (Sprint 5):** `playlm.data.league` (per-team feature table, cached parquet); `src/playlm/data/playcallers_2018_2026.csv` (sourced play-callers, 317 rows).
+- **Pipelines** (`playlm.pipelines.*`): build_data, data_report, run_experiments, benchmark_report, m3_figures, error_analysis, rolling_origin, regime_adaptation, m4_sequence, showcase_figures, seattle_context, playcaller_study (+ playcaller_report).
+- **Tests:** 62 passing, including leakage-by-mutation tests whose sensitivity was verified with a planted leak. An independent audit rebuilt features from truncated data for 60 random plays and found 0 mismatches.
 - **Reproducibility:** rerunning M2/M3 gave bit-identical metrics (78 metric blocks compared).
 
 ## Open questions for the owner
@@ -147,10 +162,10 @@ Owner additions (2026-12-15): recency weighting by season, regime-aware training
 2. **M4 decisions** (design doc §10): token design, context scope, installing torch, league-wide pretraining (a scope change).
 3. **Scope ideas** (ROADMAP backlog): opponent defensive context from league data; curated OC table.
 4. **Next sprint (owner):** see "Recommended next" below.
-5. **GitHub:** create a remote when ready. Needs your login (the `gh` CLI isn't installed). The license is MIT (added); change it if you prefer another.
+5. **GB 2018 weeks 14–17 caller** is unknown (McCarthy was fired after week 13); those rows stay excluded.
 
 ## Recommended next (owner decides)
-1. **M4b: league-wide pretraining** (scope change, data already downloaded). The learning curves say the neural models are data-limited. This is the one experiment that could change the M4 verdict.
+1. **M4b: league-wide pretraining.** The league table now exists (967k plays). The learning curves say the neural models are data-limited, and Sprint 5 shows teams share most run/pass habits, which supports pooling. This is the one experiment that could change the M4 verdict.
 2. **Make weekly re-training the default "live" protocol,** with a `predict-next-game` pipeline for the rest of 2026. It's practical and cheap.
 3. **M5: richer targets** (play-action, screens, run direction; FTN 2022+). More football insight. The run/pass model is close to its ceiling with this data.
 

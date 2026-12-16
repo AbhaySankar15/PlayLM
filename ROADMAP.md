@@ -10,6 +10,7 @@ directional and will change based on results.
 | M2 | **Minimal end-to-end run/pass**: leakage-safe dataset, chronological split, baselines (majority, situational lookup, logistic regression), full eval suite | M1 | ✅ done (Sprint 2) |
 | M3 | **Classical ML + features**: gradient boosting, engineered features (previous-play outcomes, drive state, era/coach), ablations | M2 | ✅ done (Sprint 3) |
 | M4 | **Sequence models**: play tokenization; n-gram/Markov → LSTM/GRU → small transformer; same splits as M3 | M2 (M3 for fair comparison) | ✅ done (X1 n-grams; Sprint 4: GRU/transformer + regime adaptation). M4b league pretraining = owner decision |
+| S5 | **Seattle in league context** (owner-requested): league feature table, sourced play-caller table, Seattle 1st-down vs league, new-play-caller study | M3 | ✅ done (H15/H16 rejected, H17–H19 confirmed) |
 | M5 | **Richer targets & data**: rush direction/gap, pass depth/location; FTN charting (PA/screen/RPO, 2022+); personnel | M2; per-dataset decisions | planned |
 | M6 | **Football-intelligence studies**: scripting, PA setup, run establishment, halftime/in-game adaptation, coach eras; interpretability | M3–M5 | planned |
 | M7 | **Polish & showcase**: README findings, figures, reproducible `make` targets, write-ups | ongoing | planned |
