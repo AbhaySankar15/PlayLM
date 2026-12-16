@@ -39,7 +39,7 @@ BASES = {
     "m3_gbm_A_full": "experiments/configs/m3/m3_gbm_A_full.toml",
     "m3_gbm_B_full_mask1999": "experiments/configs/m3/m3_gbm_B_full_mask1999.toml",
 }
-TAUS = [0.1, 0.2, 0.3, 0.5, 1.0]
+TAUS = [0.0, 0.1, 0.2, 0.3, 0.5, 1.0]  # 0 = no offset
 OUT_DIR = PROJECT_ROOT / "experiments" / "results" / "regime"
 PRED_DIR = PROCESSED_DIR / "predictions" / "regime"
 REPORT = PROJECT_ROOT / "reports" / "regime_adaptation.md"

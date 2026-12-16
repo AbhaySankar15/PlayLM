@@ -82,7 +82,7 @@ All numbers below come from generated reports:
     - Every season-decay half-life made selection results worse (monotonically).
     - Extra weight on the current regime: ×3 for Tier A helped in 2026 (−0.008 vs plain re-training, CI excludes 0), but not in 2025. ×10 hurts.
     - The football reading: situational logic is shared across eras, while each regime shifts the level a little.
-14. **In 2026 the model still over-predicts passing.** Static 0.584 predicted vs 0.537 actual; adaptive 0.561. Fleury's offense runs more than history implies, continuing 2025. A one-number in-season shift ("offset") reduced bias but did not improve log loss.
+14. **In 2026 the model still over-predicts passing.** Static 0.584 predicted vs 0.537 actual; weekly re-trained + weighted 0.569. Fleury's offense runs more than history implies, continuing 2025. A one-number in-season shift ("offset") reduced bias but did not improve log loss; once "no offset" was added to the grid, Tier A selection chose it (tau 0), Tier B kept tau 0.1.
 
 ## Pre-registered hypotheses (written before each test evaluation) and outcomes
 - **M3**
@@ -102,7 +102,7 @@ All numbers below come from generated reports:
 - **Regime adaptation** (`reports/regime_adaptation.md`)
   - H11 (re-training before each game beats no-update on 2024–25, gain < 0.01, mostly 2025): **confirmed for Tier A** (−0.004, CI excludes 0; 2025 −0.008). **Not significant for Tier B** (−0.001).
   - H12 (weights beat plain re-training in 2025 and 2026): **mostly not confirmed**. Only Tier A 2026 is significant (−0.008). Tier A 2025 is +0.001; Tier B is −0.003 in both seasons, n.s.
-  - H13 (offset reduces early-2025 over-prediction vs no-update): **confirmed as worded**. Bias fell from 0.036 to 0.022 (A) and from 0.081 to 0.041 (B), but most of that came from re-training and the weights, and log loss did not improve. Process flaw: the selection grid had no "no offset" option, and even the smallest offset was slightly worse than none on selection seasons.
+  - H13 (offset reduces early-2025 over-prediction vs no-update): **confirmed as worded**. Bias fell from 0.036 to 0.022 (A) and from 0.081 to 0.041 (B), but most of that came from re-training and the weights, and log loss did not improve. Process flaw (fixed): the selection grid had no "no offset" option. Re-run with tau 0 in the grid: Tier A picks tau 0 (0.5356 vs 0.5361 for 0.1), Tier B keeps 0.1.
   - H14 (adaptive beats static on 2026, smaller gain than 2025): **first part confirmed for Tier A** (−0.014, CI excludes 0), n.s. for Tier B (−0.006). **Second part rejected:** the 2026 gain was larger than 2025's.
 
 ## Sprint 4 (in progress): regime adaptation, then sequence models

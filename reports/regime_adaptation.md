@@ -11,26 +11,26 @@ Variants (every prediction is made before the game, using only earlier games):
 
 ## Base model `m3_gbm_A_full`
 
-Chosen on selection seasons: weights `hlinf_hc1_rg3`, offset tau = 0.1.
+Chosen on selection seasons: weights `hlinf_hc1_rg3`, offset tau = 0.0.
 
 ### Log loss by season (lower is better)
 
 | index | season | n | pass_rate | static ll | static mean_pred | update ll | update mean_pred | weighted ll | weighted mean_pred | weighted_offset ll | weighted_offset mean_pred |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 2024 | 1072 | 0.670 | 0.501 | 0.652 | 0.501 | 0.654 | 0.504 | 0.657 | 0.504 | 0.671 |
-| 1 | 2025 | 1225 | 0.530 | 0.575 | 0.513 | 0.567 | 0.514 | 0.568 | 0.516 | 0.569 | 0.519 |
-| 2 | 2026 | 817 | 0.537 | 0.542 | 0.584 | 0.536 | 0.574 | 0.528 | 0.569 | 0.528 | 0.561 |
+| 0 | 2024 | 1072 | 0.670 | 0.501 | 0.652 | 0.501 | 0.654 | 0.504 | 0.657 | 0.504 | 0.657 |
+| 1 | 2025 | 1225 | 0.530 | 0.575 | 0.513 | 0.567 | 0.514 | 0.568 | 0.516 | 0.568 | 0.516 |
+| 2 | 2026 | 817 | 0.537 | 0.542 | 0.584 | 0.536 | 0.574 | 0.528 | 0.569 | 0.528 | 0.569 |
 
 ### Early vs later weeks (mean_pred vs pass_rate shows bias)
 
 | index | season_phase | n | pass_rate | static ll | static mean_pred | update ll | update mean_pred | weighted ll | weighted mean_pred | weighted_offset ll | weighted_offset mean_pred |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 2024 weeks 1-4 | 281 | 0.690 | 0.531 | 0.620 | 0.526 | 0.619 | 0.527 | 0.619 | 0.524 | 0.626 |
-| 1 | 2024 weeks 5+ | 791 | 0.662 | 0.491 | 0.664 | 0.492 | 0.667 | 0.495 | 0.671 | 0.497 | 0.687 |
-| 2 | 2025 weeks 1-4 | 238 | 0.483 | 0.561 | 0.519 | 0.563 | 0.506 | 0.563 | 0.510 | 0.564 | 0.505 |
-| 3 | 2025 weeks 5+ | 987 | 0.541 | 0.578 | 0.511 | 0.568 | 0.517 | 0.569 | 0.518 | 0.570 | 0.522 |
-| 4 | 2026 weeks 1-4 | 244 | 0.545 | 0.566 | 0.572 | 0.568 | 0.566 | 0.560 | 0.567 | 0.563 | 0.560 |
-| 5 | 2026 weeks 5+ | 573 | 0.534 | 0.532 | 0.589 | 0.522 | 0.577 | 0.515 | 0.571 | 0.513 | 0.561 |
+| 0 | 2024 weeks 1-4 | 281 | 0.690 | 0.531 | 0.620 | 0.526 | 0.619 | 0.527 | 0.619 | 0.527 | 0.619 |
+| 1 | 2024 weeks 5+ | 791 | 0.662 | 0.491 | 0.664 | 0.492 | 0.667 | 0.495 | 0.671 | 0.495 | 0.671 |
+| 2 | 2025 weeks 1-4 | 238 | 0.483 | 0.561 | 0.519 | 0.563 | 0.506 | 0.563 | 0.510 | 0.563 | 0.510 |
+| 3 | 2025 weeks 5+ | 987 | 0.541 | 0.578 | 0.511 | 0.568 | 0.517 | 0.569 | 0.518 | 0.569 | 0.518 |
+| 4 | 2026 weeks 1-4 | 244 | 0.545 | 0.566 | 0.572 | 0.568 | 0.566 | 0.560 | 0.567 | 0.560 | 0.567 |
+| 5 | 2026 weeks 5+ | 573 | 0.534 | 0.532 | 0.589 | 0.522 | 0.577 | 0.515 | 0.571 | 0.515 | 0.571 |
 
 ### Paired game bootstrap vs `static` (negative = better than static)
 
@@ -44,10 +44,10 @@ Chosen on selection seasons: weights `hlinf_hc1_rg3`, offset tau = 0.1.
 | 5 | weighted | 2024 | Macdonald/Grubb | 0.003 | [-0.0037, +0.0090] | -0.006 |
 | 6 | weighted | 2025 | Macdonald/Kubiak | -0.006 | [-0.0138, +0.0013] | 0.002 |
 | 7 | weighted | 2026 | Macdonald/Fleury | -0.014 | [-0.0273, -0.0034] | 0.022 |
-| 8 | weighted_offset | 2024-25 | mixed | -0.002 | [-0.0074, +0.0044] | -0.001 |
-| 9 | weighted_offset | 2024 | Macdonald/Grubb | 0.003 | [-0.0053, +0.0117] | -0.006 |
-| 10 | weighted_offset | 2025 | Macdonald/Kubiak | -0.006 | [-0.0136, +0.0026] | 0.002 |
-| 11 | weighted_offset | 2026 | Macdonald/Fleury | -0.014 | [-0.0295, -0.0023] | 0.026 |
+| 8 | weighted_offset | 2024-25 | mixed | -0.002 | [-0.0072, +0.0030] | -0.001 |
+| 9 | weighted_offset | 2024 | Macdonald/Grubb | 0.003 | [-0.0037, +0.0090] | -0.006 |
+| 10 | weighted_offset | 2025 | Macdonald/Kubiak | -0.006 | [-0.0138, +0.0013] | 0.002 |
+| 11 | weighted_offset | 2026 | Macdonald/Fleury | -0.014 | [-0.0273, -0.0034] | 0.022 |
 
 ## Base model `m3_gbm_B_full_mask1999`
 
