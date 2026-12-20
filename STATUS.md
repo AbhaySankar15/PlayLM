@@ -9,7 +9,9 @@ _Last updated: 2026-12-15 (end of Sprint 5). Reproduce everything: `make all`._
 - **Next (Tuesday 2026-12-22, after Monday night is published):**
   1. `make live-league-score SEASON=2026 WEEK=15` (it takes a new dated snapshot).
   2. Sprint-end review: record the outcomes here and in ROADMAP.
-  3. Freeze week 16 before SEA vs LA on 12/25: `make live-freeze GAME=2026_16_LA_SEA` and the league freeze. Commit and push before kickoff.
+  3. **First, fix the freeze so it trains from the latest dated snapshot** (it currently uses the Dec 15 events and league tables, which stop at week 14). Week 16 must train on weeks 1-15. The static models stay at seasons ≤ 2025 as the control.
+  4. Freeze week 16 before SEA vs LA on 12/25: `make live-freeze GAME=2026_16_LA_SEA` and the league freeze. Commit and push before kickoff.
+- **Sprint 7, recommended to the owner (decide at Tuesday's review):** a Seattle model trained on the whole league (partial pooling, i.e. league data plus Seattle weights or features, and M4b GRU pretraining), with live forecasting continuing weekly. Alternatives: opponent defensive context, M5 richer targets, a showcase write-up.
 
 ## Where we are
 M0–M4 and **Sprint 5 (Seattle in league context)** are complete. Sprint 5: a league-wide feature table (all 32 offenses), a hand-built sourced play-caller table 2018–26, Seattle's 2026 1st-down shift vs the league (H18/H19), and the new-play-caller study (H15–H17). Public: repo on GitHub, first X post (Seattle 1st-down finding).
