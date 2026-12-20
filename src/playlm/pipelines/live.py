@@ -224,7 +224,7 @@ def _miss_rows(preds: pd.DataFrame, col: str, k: int = 8) -> list[dict]:
             "To go": int(r.ydstogo),
             "Score diff": int(r.score_differential),
             "Call": "pass" if r.y else "run",
-            "P(pass)": f"{r[col]:.2f}",
+            "P(pass)": f"{getattr(r, col):.2f}",
         }  # fmt: skip
         for r in top.itertuples()
     ]
