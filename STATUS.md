@@ -2,6 +2,15 @@
 
 _Last updated: 2026-12-15 (end of Sprint 5). Reproduce everything: `make all`._
 
+## Sprint 6 in progress: live forecasting (D21), started 2026-12-20
+- **Done:** freeze-then-score pipelines (`playlm.pipelines.live`, `live_league`). SEA @ PHI was frozen before nflverse published it (`e3de2b6`) and has been scored: `reports/live/2026_15_SEA_PHI.md`, predictions in `..._prereg.md`.
+  - H20, H22 and H23 confirmed. H21 (over-predicts pass) rejected. H24 rejected, because the GRU lost to down × distance.
+- **League week 15:** frozen in `cc77fa4`. 13 games were frozen before kickoff and 3 had already been published. The 3 published games are scored (partial `reports/live/2026_15_LEAGUE.md`).
+- **Next (Tuesday 2026-12-22, after Monday night is published):**
+  1. `make live-league-score SEASON=2026 WEEK=15` (it takes a new dated snapshot).
+  2. Sprint-end review: record the outcomes here and in ROADMAP.
+  3. Freeze week 16 before SEA vs LA on 12/25: `make live-freeze GAME=2026_16_LA_SEA` and the league freeze. Commit and push before kickoff.
+
 ## Where we are
 M0–M4 and **Sprint 5 (Seattle in league context)** are complete. Sprint 5: a league-wide feature table (all 32 offenses), a hand-built sourced play-caller table 2018–26, Seattle's 2026 1st-down shift vs the league (H18/H19), and the new-play-caller study (H15–H17). Public: repo on GitHub, first X post (Seattle 1st-down finding).
 
