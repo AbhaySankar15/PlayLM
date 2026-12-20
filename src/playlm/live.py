@@ -81,6 +81,12 @@ def training_rows(df: pd.DataFrame, game: GameRef, cutoff: str) -> pd.DataFrame:
     return out
 
 
+def week_training_rows(df: pd.DataFrame, season: int, week: int) -> pd.DataFrame:
+    """Rows a model frozen for a whole week may train on: everything before that week."""
+    keep = (df["season"] < season) | ((df["season"] == season) & (df["week"] < week))
+    return df[keep]
+
+
 def fit_member(m: Member, feats: pd.DataFrame, game: GameRef) -> Any:
     """Train one lineup member on its allowed history. Returns the fitted model(s)."""
     cfg = ExperimentConfig.from_toml(CONFIGS / m.config)

@@ -7,6 +7,7 @@ cross-game tendency features only ever look at that team's own earlier games.
 from __future__ import annotations
 
 from collections.abc import Iterable
+from pathlib import Path
 
 import pandas as pd
 
@@ -38,8 +39,10 @@ _EXTRA = [
 ]
 
 
-def build_league_features(seasons: Iterable[int]) -> pd.DataFrame:
-    lf = load_raw_seasons(seasons)
+def build_league_features(
+    seasons: Iterable[int], overrides: dict[int, Path] | None = None
+) -> pd.DataFrame:
+    lf = load_raw_seasons(seasons, overrides=overrides)
     have = set(lf.collect_schema().names())
     cols = [
         c

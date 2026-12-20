@@ -96,3 +96,11 @@ def test_snapshot_is_reused_not_replaced(tmp_path):
     snapshot_pbp_season(2026, "2026-12-20", tmp_path, loader=loader)
     snapshot_pbp_season(2026, "2026-12-20", tmp_path, loader=loader)
     assert calls == [2026]
+
+
+def test_week_cutoff_excludes_whole_week():
+    from playlm.live import week_training_rows
+
+    tr = week_training_rows(_frame(), 2026, 15)
+    assert not ((tr["season"] == 2026) & (tr["week"] >= 15)).any()
+    assert ((tr["season"] == 2026) & (tr["week"] == 14)).any()

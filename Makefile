@@ -60,3 +60,9 @@ live-freeze:
 
 live-score:
 	$(PY) playlm.pipelines.live --stage score --game $(GAME)
+
+live-league-freeze:  # e.g. make live-league-freeze SEASON=2026 WEEK=15
+	$(PY) playlm.pipelines.live_league --stage freeze --season $(SEASON) --week $(WEEK)
+
+live-league-score:
+	$(PY) playlm.pipelines.live_league --stage score --season $(SEASON) --week $(WEEK)

@@ -1,0 +1,115 @@
+{
+  "week": "2026_15_LEAGUE",
+  "frozen_at": "2026-12-20T06:06:12+00:00",
+  "git_commit": "e3de2b6-dirty",
+  "league_table_sha": "e1ae8b84525e8941",
+  "latest_training_week": "2026 week 14",
+  "games": [
+    {
+      "game_id": "2026_15_SF_LAC",
+      "kickoff_utc": "2026-12-18 01:15:00+00:00",
+      "status": "published"
+    },
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "kickoff_utc": "2026-12-19 22:00:00+00:00",
+      "status": "published"
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "kickoff_utc": "2026-12-20 01:20:00+00:00",
+      "status": "published"
+    },
+    {
+      "game_id": "2026_15_CIN_CAR",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_MIA_GB",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_JAX_HOU",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_CLE_NYG",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_BAL_PIT",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_NO_TB",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_IND_TEN",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_ATL_WAS",
+      "kickoff_utc": "2026-12-20 18:00:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_NYJ_ARI",
+      "kickoff_utc": "2026-12-20 21:05:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_DAL_LA",
+      "kickoff_utc": "2026-12-20 21:25:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_DEN_LV",
+      "kickoff_utc": "2026-12-20 21:25:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_DET_MIN",
+      "kickoff_utc": "2026-12-21 01:20:00+00:00",
+      "status": "pre_kickoff"
+    },
+    {
+      "game_id": "2026_15_NE_KC",
+      "kickoff_utc": "2026-12-22 01:15:00+00:00",
+      "status": "pre_kickoff"
+    }
+  ],
+  "members": [
+    {
+      "name": "base_rate",
+      "config": "m2/prior.toml",
+      "n_train": 967402,
+      "sha256": "d2e3806f23c549383819d6e7bd7d026085b1476b615debb2eb90784320e5df93"
+    },
+    {
+      "name": "down_distance",
+      "config": "m2/lookup_dd.toml",
+      "n_train": 967402,
+      "sha256": "8720e897c507b32a09016486eedc2f3cf9ca29840d3cbc2ee4486b22f7cde4a0"
+    },
+    {
+      "name": "league_situation",
+      "config": "m3/m3_gbm_A.toml",
+      "n_train": 967402,
+      "sha256": "3ab50a15898f015bb9a772f361c9c4d1e6b3ce959e2fe86c2ad0a76a8fcc2512"
+    },
+    {
+      "name": "league_team_history",
+      "config": "m3/m3_gbm_A_full.toml",
+      "n_train": 967402,
+      "sha256": "2c37f5f4f8799264978fd480cd2cb45f5c83abbe978d11691a0b56012e50e76b"
+    }
+  ]
+}
