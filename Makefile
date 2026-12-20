@@ -52,3 +52,11 @@ showcase:  # needs regime predictions
 league:  # Sprint 5; the play-caller predict stage takes ~3 h (resumable)
 	$(PY) playlm.pipelines.seattle_context
 	for st in predict pooled report; do $(PY) playlm.pipelines.playcaller_study --stage $$st || exit 1; done
+
+# Sprint 6 live forecasting (not part of `all`): freeze before the game, score after.
+# Commit experiments/live/$(GAME)/manifest.json between the two steps.
+live-freeze:
+	$(PY) playlm.pipelines.live --stage freeze --game $(GAME)
+
+live-score:
+	$(PY) playlm.pipelines.live --stage score --game $(GAME)

@@ -186,18 +186,23 @@ def build_events_from_frame(raw: pl.DataFrame | pl.LazyFrame, team: str = TEAM) 
     return events
 
 
-def load_raw_seasons(seasons: Iterable[int], raw_dir: Path = RAW_DIR) -> pl.LazyFrame:
+def load_raw_seasons(
+    seasons: Iterable[int], raw_dir: Path = RAW_DIR, overrides: dict[int, Path] | None = None
+) -> pl.LazyFrame:
+    """Lazy-concatenate raw seasons; ``overrides`` swaps in a file (e.g. a dated snapshot)."""
     frames = []
     for s in seasons:
-        path = raw_pbp_path(s, raw_dir)
+        path = (overrides or {}).get(s) or raw_pbp_path(s, raw_dir)
         if not path.exists():
             raise FileNotFoundError(f"{path} missing; run the acquire step first")
         frames.append(pl.scan_parquet(path))
     return pl.concat(frames, how="diagonal_relaxed")
 
 
-def build_events(seasons: Iterable[int], raw_dir: Path = RAW_DIR) -> pl.DataFrame:
-    return build_events_from_frame(load_raw_seasons(seasons, raw_dir))
+def build_events(
+    seasons: Iterable[int], raw_dir: Path = RAW_DIR, overrides: dict[int, Path] | None = None
+) -> pl.DataFrame:
+    return build_events_from_frame(load_raw_seasons(seasons, raw_dir, overrides))
 
 
 def events_path(interim_dir: Path = INTERIM_DIR) -> Path:

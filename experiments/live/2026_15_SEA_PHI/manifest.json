@@ -1,0 +1,135 @@
+{
+  "game_id": "2026_15_SEA_PHI",
+  "frozen_at": "2026-12-20T03:12:35+00:00",
+  "git_commit": "64535d9-dirty",
+  "events_sha": "c5912cc20da1c966",
+  "latest_training_game": "2026_14_NYG_SEA",
+  "game_on_nflverse_at_freeze": false,
+  "members": [
+    {
+      "name": "base_rate",
+      "config": "m2/prior.toml",
+      "cutoff": "game",
+      "weights": null,
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "716cb737809c1ca70ac6402c64c4edd9bb0a6924bd1439f13677ce8453031bde",
+      "n_train_rows_max": 30626
+    },
+    {
+      "name": "down_distance",
+      "config": "m2/lookup_dd.toml",
+      "cutoff": "game",
+      "weights": null,
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "852ab08e74dda2aae1c2c008bf41bf6587f0b8cf2aa5d3463eead46f414e38f7",
+      "n_train_rows_max": 30626
+    },
+    {
+      "name": "spline_logistic_A",
+      "config": "m3/m3_logreg_spline_A_full.toml",
+      "cutoff": "game",
+      "weights": null,
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "04df00fd9974315a2c220792a3393e3fbb245ed5b50a6e982d5bfd8210c8af2f",
+      "n_train_rows_max": 30626
+    },
+    {
+      "name": "gbm_A_static",
+      "config": "m3/m3_gbm_A_full.toml",
+      "cutoff": "season",
+      "weights": null,
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "ca963f2a720b97a1edb785d15618de635dcd904373fb9b8f0fdbc2d3f46d3fa9",
+      "n_train_rows_max": 29809
+    },
+    {
+      "name": "gbm_A_adaptive",
+      "config": "m3/m3_gbm_A_full.toml",
+      "cutoff": "game",
+      "weights": {
+        "half_life": null,
+        "same_hc": 1.0,
+        "same_regime": 3.0
+      },
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "fc7478997433871f12a31a4102ecfbd5bf4fb95103c67167baf888aab98709b0",
+      "n_train_rows_max": 30626
+    },
+    {
+      "name": "gbm_B_static",
+      "config": "m3/m3_gbm_B_full_mask1999.toml",
+      "cutoff": "season",
+      "weights": null,
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "a002ce4c37b6f77e7a6906c1aa97dad9f71c37cbda7282f335c4e2ceec1e051a",
+      "n_train_rows_max": 29809
+    },
+    {
+      "name": "gbm_B_adaptive",
+      "config": "m3/m3_gbm_B_full_mask1999.toml",
+      "cutoff": "game",
+      "weights": {
+        "half_life": null,
+        "same_hc": 2.0,
+        "same_regime": 1.0
+      },
+      "kind": "tabular",
+      "seq": {},
+      "seeds": [
+        0
+      ],
+      "sha256": "0a018dbb6b552432198cd9d55351c12ec68f69625c683c94ad7291edc9b02a45",
+      "n_train_rows_max": 30626
+    },
+    {
+      "name": "gru_A",
+      "config": "m2/prior.toml",
+      "cutoff": "game",
+      "weights": null,
+      "kind": "sequence",
+      "seq": {
+        "arch": "gru",
+        "d_model": 32,
+        "layers": 1,
+        "dropout": 0.3,
+        "lr": 0.004,
+        "weight_decay": 0.001,
+        "batch_games": 8,
+        "epochs": 16
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "sha256": "3d62587097418fcf50f2e68b4c1408b2940838fcb38735e79bad986943745926",
+      "n_train_rows_max": 30626
+    }
+  ]
+}

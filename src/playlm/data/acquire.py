@@ -54,7 +54,36 @@ def download_pbp_season(
     path = raw_pbp_path(season, raw_dir)
     if path.exists() and not force:
         return path
-    df = loader(season)
+    _write_season(loader(season), season, path)
+    return path
+
+
+def snapshot_path(season: int, stamp: str, raw_dir: Path = RAW_DIR) -> Path:
+    return raw_dir / "pbp" / "snapshots" / f"pbp_{season}_{stamp}.parquet"
+
+
+def snapshot_pbp_season(
+    season: int,
+    stamp: str | None = None,
+    raw_dir: Path = RAW_DIR,
+    *,
+    loader: Loader = _default_loader,
+) -> Path:
+    """Download a dated snapshot of an in-progress season (D21).
+
+    The canonical ``pbp_<season>.parquet`` is never overwritten, so earlier results stay
+    reproducible; each refresh becomes ``snapshots/pbp_<season>_<YYYY-MM-DD>.parquet``.
+    An existing snapshot for the same stamp is reused, never replaced.
+    """
+    stamp = stamp or datetime.now(UTC).date().isoformat()
+    path = snapshot_path(season, stamp, raw_dir)
+    if path.exists():
+        return path
+    _write_season(loader(season), season, path)
+    return path
+
+
+def _write_season(df: pl.DataFrame, season: int, path: Path) -> None:
     if df.height == 0:
         raise ValueError(f"Loader returned no rows for season {season}")
     seasons_present = set(df["season"].unique().to_list())
@@ -74,7 +103,6 @@ def download_pbp_season(
         "sha256": _sha256(path),
     }
     path.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
-    return path
 
 
 def download_pbp(

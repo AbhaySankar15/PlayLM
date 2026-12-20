@@ -104,3 +104,10 @@ Statuses: **accepted**, **proposed** (awaiting owner), **superseded**.
 - **D20 Compute (owner: optimize, don't over-train):** reuse the M3 boosted-tree settings with no new searches. Train once per season; weekly re-training only for weeks 1–8 in the play-caller study.
 - **Order:** first the Seattle 1st-down check vs league (H18/H19, quick), then predictability and the play-caller study.
 - **Note:** the Seattle 2026 1st-down gap (−8.3 pts, game CI [−12.6, −3.8]; 2024 and 2025 within ±3) was found by exploratory slicing before H18 was written. H18/H19 test its league context, not its existence.
+
+## D21 · Sprint 6: live forecasting protocol · 2026-12-20 · accepted (owner)
+- **Goal (owner):** test the model on each new Seattle game without looking at its plays first, and build a running live benchmark.
+- **Freeze then score:** train the lineup on plays strictly before the game, pickle the models, and commit a manifest of SHA-256 hashes plus written-in-advance predictions *before* the play-by-play is public. The scorer refuses changed model files. A single game is reported with play-level CIs that understate uncertainty, and is never treated as evidence about which model is better. Value comes from the accumulating leaderboard (`reports/live/leaderboard.md`).
+- **Dated raw snapshots (owner chose):** the in-progress season is refreshed as `data/raw/pbp/snapshots/pbp_<season>_<date>.parquet`. The canonical `pbp_<season>.parquet` is never overwritten, so earlier results stay reproducible.
+- **Lineup (owner chose: full, including GRU):** base rate, down×distance, spline logistic A, boosting A/B static and adaptive (D15 weights), GRU raw A (5 seeds). Tier B's in-season offset (tau 0.1) is left out for simplicity; it made a 0.001 difference on 2026.
+- **Evaluation tiers:** (1) models on this game (anecdotal), (2) typicality vs earlier 2026 games, (3) live leaderboard. A league-wide week-15 evaluation was offered as an optional add-on.
